@@ -18,8 +18,8 @@ void ofApp::setup(){
 	motion[1].setup(ofxMotion2D::DrawMode::CIRCLE, glm::vec2(200 + 200, 200), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
 	motion[2].setup(ofxMotion2D::DrawMode::TRIANGLE, glm::vec2(200 + 400, 200), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
 
-	image.load("image_fx_1.jpg");
-	motion[3].setup(ofxMotion2D::DrawMode::IMAGE, &image, glm::vec2(200, 400), glm::vec2(1.0, 1.0), image.getWidth(), image.getHeight(), 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
+	image.load("ofLogo.png");
+	motion[3].setup(ofxMotion2D::DrawMode::IMAGE, &image, glm::vec2(200, 400), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
 
 	pixels.allocate(200, 200, OF_PIXELS_RGB);
 	for (int y = 0; y < 200; y++) {

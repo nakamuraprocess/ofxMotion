@@ -28,7 +28,7 @@ void ofApp::setup() {
 	}
 
 	for (int i = 0; i < itemMaxSize; i++) {
-		imageItems[i].load("image_fx_" + ofToString(i + 1) + ".jpg");
+		imageItems[i].load(ofToString(i + 1) + ".jpg");
 		imagePanels[i] = imageItems[i];
 		imageItems[i].resize(imageItems[i].getWidth() * sizeInit[i], imageItems[i].getHeight() * sizeInit[i]);
 		motions[i].setMotionTransformPtr(new OFX_MOTION_2D::MoveCurve());

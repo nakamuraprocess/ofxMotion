@@ -8,7 +8,7 @@ void ofApp::setup(){
 	delta = 1.0f / fps;
 
 	for (int i = 0; i < fishMaxSize; i++) {
-		imageFish[i].load("image_fx_"+ ofToString(i+1) + ".png");
+		imageFish[i].load("fish.png");
 	}
 
 	posFish[0] = glm::vec2(-200, 980);
@@ -34,8 +34,8 @@ void ofApp::setup(){
 		motion[i].setMotionColorPtr(new DefaultColor());
 		motion[i].setup(ofxMotion2D::DrawMode::IMAGE, &imageFish[i], posFish[i], glm::vec2(1.0, 1.0), imageFish[i].getWidth(), imageFish[i].getHeight(), 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0);
 		
-		auto itr = find(begin(groupLeft), end(groupLeft), i);
-		if (itr != end(groupLeft)) {
+		auto itr = std::find(std::begin(groupLeft), std::end(groupLeft), i);
+		if (itr != std::end(groupLeft)) {
 			motion[i].setMirrorMode(false, false);
 			moveDirection[i] = LEFT;
 		}

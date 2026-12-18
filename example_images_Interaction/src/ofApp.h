@@ -13,6 +13,7 @@ class ofApp : public ofBaseApp{
 		void mouseReleased(int x, int y, int button);
 		
 		static const int itemMaxSize = 40;
+
 		ofImage imageItems[itemMaxSize];
 		ofImage imagePanels[itemMaxSize];
 		ofImage imageClose;

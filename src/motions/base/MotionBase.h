@@ -17,7 +17,7 @@ public:
 		ofxeasing::function easing;
 	};
 
-	float timer(const float duration, const float currentTime, const float startTime, function<void()> const callback) {
+	float timer(const float duration, const float currentTime, const float startTime, std::function<void()> const callback) {
 		float time = currentTime - startTime;
 		time = ofClamp(time, 0.0, duration);
 		if (time == duration) {

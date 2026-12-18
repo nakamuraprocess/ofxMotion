@@ -1,141 +1,129 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-	<ItemGroup>
-		<ClCompile Include="src\ofApp.cpp">
-			<Filter>src</Filter>
-		</ClCompile>
-		<ClCompile Include="src\main.cpp">
-			<Filter>src</Filter>
-		</ClCompile>
-		<ClCompile Include="src\main.cpp">
-			<Filter>src</Filter>
-		</ClCompile>
-		<ClCompile Include="src\ofApp.cpp">
-			<Filter>src</Filter>
-		</ClCompile>
-		<ClCompile Include="..\..\..\addons\ofxMotion\src\ofxMotion2D.cpp">
-			<Filter>addons\ofxMotion\src</Filter>
-		</ClCompile>
-		<ClCompile Include="..\..\..\addons\ofxMotion\src\ofxMotion3D.cpp">
-			<Filter>addons\ofxMotion\src</Filter>
-		</ClCompile>
-	</ItemGroup>
-	<ItemGroup>
-		<Filter Include="src">
-			<UniqueIdentifier>{d8376475-7454-4a24-b08a-aac121d3ad6f}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons">
-			<UniqueIdentifier>{71834F65-F3A9-211E-73B8-DC85}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons\ofxEasing">
-			<UniqueIdentifier>{CAD580FB-01DB-F456-F00B-7791}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons\ofxEasing\src">
-			<UniqueIdentifier>{59A6BD40-DCB3-8A98-B41B-1BA9}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons\ofxMotion">
-			<UniqueIdentifier>{E8D5BCED-A211-1947-159D-7E82}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons\ofxMotion\src">
-			<UniqueIdentifier>{E33BAC79-2580-AEB6-B837-F1BC}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons\ofxMotion\src\motions">
-			<UniqueIdentifier>{E83C804A-EAE2-76A1-155E-0139}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons\ofxMotion\src\motions\2d">
-			<UniqueIdentifier>{45CC5034-F48B-4CB6-2E30-A77F}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons\ofxMotion\src\motions\3d">
-			<UniqueIdentifier>{DE6588BA-B41F-47A1-5CD3-05B0}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons\ofxMotion\src\motions\base">
-			<UniqueIdentifier>{07435971-79B2-1EEE-A540-1A47}</UniqueIdentifier>
-		</Filter>
-		<Filter Include="addons\ofxMotion\src\motions\color">
-			<UniqueIdentifier>{ECBDFDEA-D5E9-3F09-5C7B-5AC2}</UniqueIdentifier>
-		</Filter>
-	</ItemGroup>
-	<ItemGroup>
-		<ClInclude Include="src\ofApp.h">
-			<Filter>src</Filter>
-		</ClInclude>
-		<ClInclude Include="src\ofApp.h">
-			<Filter>src</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxEasing\src\easing_terms_of_use.html">
-			<Filter>addons\ofxEasing\src</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxEasing\src\ofxEasing.h">
-			<Filter>addons\ofxEasing\src</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\Bounce.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\DefaultTransform.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\MoveCircle.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\MoveCurve.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\MoveLiner.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\MoveLinerRotate.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\MoveLinerRotateScale.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\MoveRadial.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\Rotate.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\Scale.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\2d\SignWaveNoise.h">
-			<Filter>addons\ofxMotion\src\motions\2d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\3d\DefaultTransform.h">
-			<Filter>addons\ofxMotion\src\motions\3d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\3d\MoveLiner.h">
-			<Filter>addons\ofxMotion\src\motions\3d</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\base\MotionBase.h">
-			<Filter>addons\ofxMotion\src\motions\base</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\base\MotionColor.h">
-			<Filter>addons\ofxMotion\src\motions\base</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\base\MotionTransform2D.h">
-			<Filter>addons\ofxMotion\src\motions\base</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\base\MotionTransform3D.h">
-			<Filter>addons\ofxMotion\src\motions\base</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\color\ColorGradation.h">
-			<Filter>addons\ofxMotion\src\motions\color</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\color\DefaultColor.h">
-			<Filter>addons\ofxMotion\src\motions\color</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\motions\color\FadeInFadeOut.h">
-			<Filter>addons\ofxMotion\src\motions\color</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\ofxMotion2D.h">
-			<Filter>addons\ofxMotion\src</Filter>
-		</ClInclude>
-		<ClInclude Include="..\..\..\addons\ofxMotion\src\ofxMotion3D.h">
-			<Filter>addons\ofxMotion\src</Filter>
-		</ClInclude>
-	</ItemGroup>
-	<ItemGroup>
-		<ResourceCompile Include="icon.rc" />
-	</ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ofApp.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ofxMotion2D.cpp">
+      <Filter>addons\ofxMotion\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ofxMotion3D.cpp">
+      <Filter>addons\ofxMotion\src</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{d8376475-7454-4a24-b08a-aac121d3ad6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons">
+      <UniqueIdentifier>{1EA58D30--680-2-43-64-A-5AF-8D38A5A78174}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons\ofxEasing">
+      <UniqueIdentifier>{6EC8A3E2--321-B-45-08-A-B9D-27967F11A1AA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons\ofxEasing\src">
+      <UniqueIdentifier>{CF34AD71--E7F-0-47-B6-A-C8F-32034FB09E15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons\ofxMotion">
+      <UniqueIdentifier>{E7866423--10B-1-4A-C3-8-0D1-45A4B789E548}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons\ofxMotion\src">
+      <UniqueIdentifier>{E9E81823--58A-8-44-C8-A-F40-73C85D7F91A2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons\ofxMotion\src\motions">
+      <UniqueIdentifier>{455C6EA1--3BF-0-4F-73-B-D87-D9FED8162A4A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons\ofxMotion\src\motions\2d">
+      <UniqueIdentifier>{783C0DEE--91B-C-44-95-A-0DD-A6A865979826}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons\ofxMotion\src\motions\3d">
+      <UniqueIdentifier>{A1B5BC34--34A-9-43-F5-A-4FD-21CF86BFA42B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons\ofxMotion\src\motions\base">
+      <UniqueIdentifier>{282895FF--0F8-4-44-72-8-0C5-371FEF54F73D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="addons\ofxMotion\src\motions\color">
+      <UniqueIdentifier>{3A2996C0--5E1-B-40-E7-A-E2B-FEDC639EE4FF}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\ofApp.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\ofxEasing\src\ofxEasing.h">
+      <Filter>addons\ofxEasing\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\Bounce.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\DefaultTransform.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\MoveCircle.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\MoveCurve.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\MoveLiner.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\MoveLinerRotate.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\MoveLinerRotateScale.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\MoveRadial.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\Rotate.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\Scale.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\SignWaveNoise.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\DefaultTransform.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\MoveLiner.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\base\MotionBase.h">
+      <Filter>addons\ofxMotion\src\motions\base</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\base\MotionColor.h">
+      <Filter>addons\ofxMotion\src\motions\base</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\base\MotionTransform2D.h">
+      <Filter>addons\ofxMotion\src\motions\base</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\base\MotionTransform3D.h">
+      <Filter>addons\ofxMotion\src\motions\base</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\ColorGradation.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\DefaultColor.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\FadeInFadeOut.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ofxMotion2D.h">
+      <Filter>addons\ofxMotion\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\ofxMotion3D.h">
+      <Filter>addons\ofxMotion\src</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="icon.rc" />
+  </ItemGroup>
 </Project>

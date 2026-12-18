@@ -3,18 +3,124 @@
 Motion graphics tools for openFrameworks.
 
 ## Prerequisites
-* openFrameworks v0.11.2
-* VisualStudio 2022 (Platform Toolset v141)
 
-**Note**: This code has not been tested on Xcode, iOS, Android, or RaspberryPi.
+* openFrameworks v0.12.1 (`of_v0.12.1_vs_64_release`)
+* Visual Studio 2022 (Platform Toolset v143)
+* Windows 64-bit
+
+**Note**: This code has not been tested on Xcode, iOS, Android, or Raspberry Pi.
 
 ## Features
 
-This add-on is designed to allow you to create stunning motion graphics in own apps.
+This add-on is designed to let you create motion graphics in your own apps.
+
 * Motions can be implemented easily and quickly.
-* New motions can be easily added.
-* Easily integrate motion graphics with just a few lines of code.
+* New motions can be added easily.
+* Motion graphics can be integrated with just a few lines of code.
+* Shapes (rect, circle, triangle), images, textures, text and FBOs can be animated.
+* Transform motions and color motions can be combined freely.
 
 ## Dependencies
 
-[ofxEeasing](https://github.com/arturoc/ofxEasing)
+* [ofxEasing](https://github.com/arturoc/ofxEasing)
+
+## Installation
+
+1. Clone this repository and ofxEasing into the `addons` folder of openFrameworks.
+
+   ```bash
+   cd of_v0.12.1_vs_64_release/addons
+   git clone https://github.com/nakamuraprocess/ofxMotion.git
+   git clone https://github.com/arturoc/ofxEasing.git
+   ```
+
+2. Create a project with the Project Generator and add `ofxMotion` and `ofxEasing`.
+
+## Usage
+
+```cpp
+// ofApp.h
+#include "ofxMotion2D.h"
+
+ofxMotion2D motion;
+float now = 0.0f;
+```
+
+```cpp
+// ofApp.cpp
+void ofApp::setup() {
+    motion.setMotionTransformPtr(new OFX_MOTION_2D::MoveLiner());
+    motion.setMotionColorPtr(new DefaultColor());
+    motion.setup(ofxMotion2D::DrawMode::RECT, glm::vec2(100, 100), glm::vec2(1.0, 1.0),
+                 50, 50, 0.0f, ofColor(255, 0, 0), ofxMotion2D::AnchorMode::ANCHOR_CENTER);
+
+    // Move 500px to the right in 2 seconds
+    motion.getMotionTransform()->startMoveLiner(glm::vec2(500, 0), 2.0, 0.0, ofxeasing::cubic::easeOut);
+}
+
+void ofApp::update() {
+    now += ofGetLastFrameTime();
+    motion.update(now);
+}
+
+void ofApp::draw() {
+    motion.draw();
+}
+```
+
+## Motions
+
+### Transform (2D) — `OFX_MOTION_2D::`
+
+| Class | Start method | Description |
+| --- | --- | --- |
+| `DefaultTransform` | — | No motion |
+| `MoveLiner` | `startMoveLiner()` | Linear movement |
+| `MoveCurve` | `startMoveCurve()` | Curved movement |
+| `MoveCircle` | `startMoveCircle()` | Circular movement |
+| `MoveRadial` | `startMoveRadial()` | Radial movement from a center |
+| `MoveLinerRotate` | `startMoveLiner()` / `startRotate()` | Linear movement with rotation |
+| `MoveLinerRotateScale` | `startMoveLiner()` / `startRotate()` / `startScale()` | Linear movement with rotation and scaling |
+| `Rotate` | `startRotate()` | Rotation |
+| `Scale` | `startScale()` | Scaling |
+| `Bounce` | `startBounce()` | Bounce |
+| `SignWaveNoise` | `startSignWaveNoise()` | Noise movement based on a sine wave |
+
+### Transform (3D) — `OFX_MOTION_3D::`
+
+| Class | Start method | Description |
+| --- | --- | --- |
+| `DefaultTransform` | — | No motion |
+| `MoveLiner` | `startMoveLiner()` | Linear movement |
+
+### Color
+
+| Class | Start method | Description |
+| --- | --- | --- |
+| `DefaultColor` | — | No color change |
+| `ColorGradation` | `startColorGradation()` | Color gradation |
+| `FadeInFadeOut` | `startFadeInFadeOut()` / `startFadeOutForce()` | Fade in and fade out |
+
+## Draw modes
+
+`RECT`, `CIRCLE`, `TRIANGLE`, `IMAGE`, `TEXTURE`, `TEXT`, `FBO`, `NONE`
+
+## Anchor modes
+
+`ANCHOR_CENTER`, `ANCHOR_BOTTOM_CENTER`, `ANCHOR_TOP_LEFT`, `ANCHOR_TOP_RIGHT`, `ANCHOR_BOTTOM_LEFT`, `ANCHOR_BOTTOM_RIGHT`
+
+## Examples
+
+| Example | Description |
+| --- | --- |
+| `example_all` | All motions |
+| `example_anchor` | Anchor modes |
+| `example_images_Interaction` | Image motions with mouse interaction |
+| `example_images_move_liner` | Linear movement of images |
+| `example_move_curve` | Curved movement |
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
+
+ofxEasing is distributed under its own license. See the ofxEasing repository for details.

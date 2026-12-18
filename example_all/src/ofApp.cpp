@@ -62,7 +62,7 @@ void ofApp::setup(){
 		motionMoveRadial[i].setup(ofxMotion2D::DrawMode::CIRCLE, glm::vec2(300, 600), glm::vec2(1.0, 1.0), 14, 14, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, false);
 	}
 
-	image.load("image_fx_1.jpg");
+	image.load("ofLogo.png");
 	motionImage.setMotionTransformPtr(new OFX_MOTION_2D::DefaultTransform());
 	motionImage.setMotionColorPtr(new FadeInFadeOut());
 	motionImage.setup(ofxMotion2D::DrawMode::IMAGE, &image, glm::vec2(960, 600), glm::vec2(1.0, 1.0), image.getWidth() * 0.3, image.getHeight() * 0.3, 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER);
