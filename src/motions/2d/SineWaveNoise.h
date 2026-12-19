@@ -2,7 +2,7 @@
 #include "MotionTransform2D.h"
 
 namespace OFX_MOTION_2D {
-	class SignWaveNoise : public MotionTransform2D {
+	class SineWaveNoise : public MotionTransform2D {
 	private:
 		float timeRecently;
 		glm::vec2 radius;
@@ -28,10 +28,11 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startSignWaveNoise(glm::vec2 radius, float velociry, glm::vec2 posOffset, float duration) {
+		void startSignWaveNoise(glm::vec2 radius, float velocity, glm::vec2 posOffset, float duration) {
+			timeRecently = currentTime;
 			posNoiseCursor = pos;
 			this->radius = radius;
-			velocity = velociry;
+			this->velocity = velocity;
 			this->posOffset = posOffset;
 			parameter.startTime = currentTime;
 			parameter.durationTime = duration;

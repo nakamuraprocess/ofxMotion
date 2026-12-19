@@ -15,7 +15,7 @@
 #include "2d/MoveRadial.h"
 #include "2d/MoveLinerRotate.h"
 #include "2d/MoveLinerRotateScale.h"
-#include "2d/SignWaveNoise.h"
+#include "2d/SineWaveNoise.h"
 #include "2d/Rotate.h"
 #include "2d/Scale.h"
 
