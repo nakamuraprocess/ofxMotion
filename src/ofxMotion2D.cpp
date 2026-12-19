@@ -1,11 +1,19 @@
 #include "ofxMotion2D.h"
 
 void ofxMotion2D::setMotionTransformPtr(MotionTransform2D* ptr) {
-	motionTransform = ptr;
+	motionTransform.reset(ptr);
 }
 
 void ofxMotion2D::setMotionColorPtr(MotionColor* ptr) {
-	motionColor = ptr;
+	motionColor.reset(ptr);
+}
+
+void ofxMotion2D::setMotionTransform(std::unique_ptr<MotionTransform2D> ptr) {
+	motionTransform = std::move(ptr);
+}
+
+void ofxMotion2D::setMotionColor(std::unique_ptr<MotionColor> ptr) {
+	motionColor = std::move(ptr);
 }
 
 void ofxMotion2D::setup(DrawMode drawMode, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
@@ -198,11 +206,11 @@ MotionColor::MotionState ofxMotion2D::getStateMotionColor() {
 }
 
 MotionTransform2D* ofxMotion2D::getMotionTransform() {
-	return motionTransform;
+	return motionTransform.get();
 }
 
 MotionColor* ofxMotion2D::getMotionColor() {
-	return motionColor;
+	return motionColor.get();
 }
 
 string ofxMotion2D::getText() {

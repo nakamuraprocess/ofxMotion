@@ -4,6 +4,9 @@
 
 class MotionBase {
 public:
+	// Virtual destructor so derived motions are destroyed correctly via base pointers
+	virtual ~MotionBase() = default;
+
 	enum MotionState {
 		IDLING = 0,
 		RUNNING = 1,

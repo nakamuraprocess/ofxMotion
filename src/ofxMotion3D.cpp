@@ -1,11 +1,19 @@
 #include "ofxMotion3D.h"
 
 void ofxMotion3D::setMotionTransformPtr(MotionTransform3D* ptr) {
-	motionTransform = ptr;
+	motionTransform.reset(ptr);
 }
 
 void ofxMotion3D::setMotionColorPtr(MotionColor* ptr) {
-	motionColor = ptr;
+	motionColor.reset(ptr);
+}
+
+void ofxMotion3D::setMotionTransform(std::unique_ptr<MotionTransform3D> ptr) {
+	motionTransform = std::move(ptr);
+}
+
+void ofxMotion3D::setMotionColor(std::unique_ptr<MotionColor> ptr) {
+	motionColor = std::move(ptr);
 }
 
 void ofxMotion3D::setup(glm::vec3 pos, glm::vec3 scale, float width, float height) {
@@ -31,11 +39,11 @@ MotionColor::MotionState ofxMotion3D::getStateMotionColor() {
 }
 
 MotionTransform3D* ofxMotion3D::getMotionTransform() {
-	return motionTransform;
+	return motionTransform.get();
 }
 
 MotionColor* ofxMotion3D::getMotionColor() {
-	return motionColor;
+	return motionColor.get();
 }
 
 void ofxMotion3D::setStateMotionTransform(MotionTransform3D::MotionState state) {

@@ -2,7 +2,6 @@
 
 //--------------------------------------------------------------
 void ofApp::setup(){
-	fps = 60;
 	ofSetFrameRate(fps);
 	ofSetVerticalSync(true);
 	delta = 1.0f / fps;

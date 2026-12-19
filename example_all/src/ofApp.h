@@ -37,7 +37,7 @@ class ofApp : public ofBaseApp{
 		ofxMotion2D motionImage;
 		ofxMotion2D motionText[10];
 	
-		float now, delta, fps;
+		float now = 0.0f, delta = 0.0f, fps = 60.0f;
 		float timerLapTime = 0.0;
 		float timerSleepTime = 3.0;
 };

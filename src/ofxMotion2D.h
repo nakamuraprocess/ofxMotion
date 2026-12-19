@@ -1,4 +1,5 @@
 #pragma once
+#include <memory>
 #include "base/MotionTransform2D.h"
 #include "base/MotionColor.h"
 
@@ -76,8 +77,12 @@ public:
 		POINT_MAX_SIZE = 4
 	};
 
+	// Takes ownership of the given motion (allocated with new)
 	void setMotionTransformPtr(MotionTransform2D* ptr);
 	void setMotionColorPtr(MotionColor* ptr);
+	// Takes ownership of the given motion
+	void setMotionTransform(std::unique_ptr<MotionTransform2D> ptr);
+	void setMotionColor(std::unique_ptr<MotionColor> ptr);
 
 	void setup(DrawMode drawMode, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize = 0, bool bStateDisplay = false);
 	void setup(DrawMode drawMode, ofImage* image, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, AnchorMode anchor, int pointsInterpolatedMaxSize = 0, bool bStateDisplay = false);
@@ -111,8 +116,8 @@ public:
 	void setPointsInterpolatedSize(int size);
 
 private:
-	MotionTransform2D* motionTransform = nullptr;
-	MotionColor* motionColor = nullptr;
+	std::unique_ptr<MotionTransform2D> motionTransform;
+	std::unique_ptr<MotionColor> motionColor;
 	bool bStateDisplay = false;
 	bool bStateInside = true;
 	DrawMode drawMode;

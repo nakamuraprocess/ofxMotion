@@ -1,4 +1,5 @@
 #pragma once
+#include <memory>
 #include "base/MotionTransform3D.h"
 #include "base/MotionColor.h"
 
@@ -11,8 +12,12 @@
 
 class ofxMotion3D {
 public:
+	// Takes ownership of the given motion (allocated with new)
 	void setMotionTransformPtr(MotionTransform3D* ptr);
 	void setMotionColorPtr(MotionColor* ptr);
+	// Takes ownership of the given motion
+	void setMotionTransform(std::unique_ptr<MotionTransform3D> ptr);
+	void setMotionColor(std::unique_ptr<MotionColor> ptr);
 
 	void setup(glm::vec3 pos, glm::vec3 scale, float width, float height);
 	void update(const float currentTime);
@@ -27,8 +32,8 @@ public:
 	void setPos(glm::vec3 pos);
 
 private:
-	MotionTransform3D* motionTransform = nullptr;
-	MotionColor* motionColor = nullptr;
+	std::unique_ptr<MotionTransform3D> motionTransform;
+	std::unique_ptr<MotionColor> motionColor;
 	MotionTransform3D::MotionState stateTransform;
 	MotionColor::MotionState stateColor;
 };
