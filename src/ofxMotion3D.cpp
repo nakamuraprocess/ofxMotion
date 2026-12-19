@@ -16,9 +16,9 @@ void ofxMotion3D::setMotionColor(std::unique_ptr<MotionColor> ptr) {
 	motionColor = std::move(ptr);
 }
 
-void ofxMotion3D::setup(glm::vec3 pos, glm::vec3 scale, float width, float height) {
-	motionTransform->setup(pos, pos, scale, width, height, width, height, 0.0);
-	motionColor->setup(ofColor(0, 0), ofColor(0, 0));
+void ofxMotion3D::setup(float now, glm::vec3 pos, glm::vec3 scale, float width, float height) {
+	motionTransform->setup(now, pos, pos, scale, width, height, width, height, 0.0);
+	motionColor->setup(now, ofColor(0, 0), ofColor(0, 0));
 }
 
 void ofxMotion3D::update(const float currentTime) {

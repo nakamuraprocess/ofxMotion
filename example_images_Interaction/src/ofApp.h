@@ -31,5 +31,5 @@ class ofApp : public ofBaseApp{
 
 		bool bStateDisplayPanel = false;
 
-		float now, delta, fps;
+		float now = 0.0f, delta = 0.0f, fps = 60.0f;
 };

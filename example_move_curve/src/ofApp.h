@@ -25,5 +25,5 @@ class ofApp : public ofBaseApp{
 		ofxMotion2D motion;
 		vector <glm::vec2> posHistory;
 
-		float now, delta, fps;
+		float now = 0.0f, delta = 0.0f, fps = 60.0f;
 };

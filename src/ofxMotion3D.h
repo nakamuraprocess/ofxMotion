@@ -19,7 +19,7 @@ public:
 	void setMotionTransform(std::unique_ptr<MotionTransform3D> ptr);
 	void setMotionColor(std::unique_ptr<MotionColor> ptr);
 
-	void setup(glm::vec3 pos, glm::vec3 scale, float width, float height);
+	void setup(float now, glm::vec3 pos, glm::vec3 scale, float width, float height);
 	void update(const float currentTime);
 
 	glm::vec3 getPos();

@@ -2,7 +2,6 @@
 
 //--------------------------------------------------------------
 void ofApp::setup(){
-	fps = 60;
 	ofSetFrameRate(fps);
 	ofSetVerticalSync(true);
 	delta = 1.0f / fps;
@@ -14,12 +13,12 @@ void ofApp::setup(){
 		motion[i].setMotionColorPtr(new DefaultColor());
 	}
 
-	motion[0].setup(ofxMotion2D::DrawMode::RECT, glm::vec2(200, 200), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
-	motion[1].setup(ofxMotion2D::DrawMode::CIRCLE, glm::vec2(200 + 200, 200), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
-	motion[2].setup(ofxMotion2D::DrawMode::TRIANGLE, glm::vec2(200 + 400, 200), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
+	motion[0].setup(now, ofxMotion2D::DrawMode::RECT, glm::vec2(200, 200), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
+	motion[1].setup(now, ofxMotion2D::DrawMode::CIRCLE, glm::vec2(200 + 200, 200), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
+	motion[2].setup(now, ofxMotion2D::DrawMode::TRIANGLE, glm::vec2(200 + 400, 200), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
 
 	image.load("ofLogo.png");
-	motion[3].setup(ofxMotion2D::DrawMode::IMAGE, &image, glm::vec2(200, 400), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
+	motion[3].setup(now, ofxMotion2D::DrawMode::IMAGE, &image, glm::vec2(200, 400), glm::vec2(1.0, 1.0), 200, 200, 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
 
 	pixels.allocate(200, 200, OF_PIXELS_RGB);
 	for (int y = 0; y < 200; y++) {
@@ -28,10 +27,10 @@ void ofApp::setup(){
 		}
 	}
 	texture.allocate(pixels);
-	motion[4].setup(ofxMotion2D::DrawMode::TEXTURE, &texture, glm::vec2(200 + 200, 400), glm::vec2(1.0, 1.0), texture.getWidth(), texture.getHeight(), 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
+	motion[4].setup(now, ofxMotion2D::DrawMode::TEXTURE, &texture, glm::vec2(200 + 200, 400), glm::vec2(1.0, 1.0), texture.getWidth(), texture.getHeight(), 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
 
 	font.load("NotoSansCJKjp-Regular.otf", 20);
-	motion[5].setup(ofxMotion2D::DrawMode::TEXT, &font, "ABCDEFG", glm::vec2(200 + 200, 400), glm::vec2(1.0, 1.0), 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
+	motion[5].setup(now, ofxMotion2D::DrawMode::TEXT, &font, "ABCDEFG", glm::vec2(200 + 200, 400), glm::vec2(1.0, 1.0), 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
 }
 
 //--------------------------------------------------------------

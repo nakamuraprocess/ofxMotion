@@ -28,5 +28,5 @@ class ofApp : public ofBaseApp{
 		ofTexture texture;
 
 		ofxMotion2D motion[6];
-		float now, delta, fps;
+		float now = 0.0f, delta = 0.0f, fps = 60.0f;
 };

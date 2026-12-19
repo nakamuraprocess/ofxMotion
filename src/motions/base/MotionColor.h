@@ -5,7 +5,9 @@
 
 class MotionColor : public MotionBase {
 public:
-	void setup(ofColor color, ofColor colorInitial) {
+	// "now" is the current time of the app clock passed to update().
+	virtual void setup(float now, ofColor color, ofColor colorInitial) {
+		this->currentTime = now;
 		this->colorStart = this->color = color;
 		this->colorInitial = colorInitial;
 	}

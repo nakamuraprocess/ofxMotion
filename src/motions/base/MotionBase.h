@@ -30,6 +30,6 @@ public:
 	};
 
 protected:
-	float currentTime = 0.0;
+	float currentTime = 0.0f;
 	MotionParameter parameter;
 };

@@ -16,36 +16,36 @@ void ofxMotion2D::setMotionColor(std::unique_ptr<MotionColor> ptr) {
 	motionColor = std::move(ptr);
 }
 
-void ofxMotion2D::setup(DrawMode drawMode, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
+void ofxMotion2D::setup(float now, DrawMode drawMode, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
 	this->drawMode = drawMode;
 	this->anchor = anchor;
 	this->bStateDisplay = bStateDisplay;
 	setPointsInterpolatedSize(pointsInterpolatedMaxSize);
-	motionTransform->setup(pos, pos, scale, width, height, width, height, degrees);
-	motionColor->setup(color, color);
+	motionTransform->setup(now, pos, pos, scale, width, height, width, height, degrees);
+	motionColor->setup(now, color, color);
 }
 
-void ofxMotion2D::setup(DrawMode drawMode, ofImage* image, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
+void ofxMotion2D::setup(float now, DrawMode drawMode, ofImage* image, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
 	this->drawMode = drawMode;
 	this->image = image;
 	this->anchor = anchor;
 	this->bStateDisplay = bStateDisplay;
 	setPointsInterpolatedSize(pointsInterpolatedMaxSize);
-	motionTransform->setup(pos, pos, scale, width, height, width, height, degrees);
-	motionColor->setup(ofColor(255), ofColor(255));
+	motionTransform->setup(now, pos, pos, scale, width, height, width, height, degrees);
+	motionColor->setup(now, ofColor(255), ofColor(255));
 }
 
-void ofxMotion2D::setup(DrawMode drawMode, ofTexture* texture, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
+void ofxMotion2D::setup(float now, DrawMode drawMode, ofTexture* texture, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
 	this->drawMode = drawMode;
 	this->texture = texture;
 	this->anchor = anchor;
 	this->bStateDisplay = bStateDisplay;
 	setPointsInterpolatedSize(pointsInterpolatedMaxSize);
-	motionTransform->setup(pos, pos, scale, width, height, width, height, degrees);
-	motionColor->setup(ofColor(255), ofColor(255));
+	motionTransform->setup(now, pos, pos, scale, width, height, width, height, degrees);
+	motionColor->setup(now, ofColor(255), ofColor(255));
 }
 
-void ofxMotion2D::setup(DrawMode drawMode, ofTrueTypeFont* ttf, string strText, glm::vec2 pos, glm::vec2 scale, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
+void ofxMotion2D::setup(float now, DrawMode drawMode, ofTrueTypeFont* ttf, string strText, glm::vec2 pos, glm::vec2 scale, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
 	this->drawMode = drawMode;
 	this->ttf = ttf;
 	this->strText = strText;
@@ -53,15 +53,15 @@ void ofxMotion2D::setup(DrawMode drawMode, ofTrueTypeFont* ttf, string strText, 
 	this->bStateDisplay = bStateDisplay;
 	setPointsInterpolatedSize(pointsInterpolatedMaxSize);
 	ofRectangle rectangle = ttf->getStringBoundingBox(strText, 0, 0);
-	motionTransform->setup(pos, pos, scale, rectangle.getWidth(), rectangle.getHeight(), rectangle.getWidth(), rectangle.getHeight(), degrees);
-	motionColor->setup(color, color);
+	motionTransform->setup(now, pos, pos, scale, rectangle.getWidth(), rectangle.getHeight(), rectangle.getWidth(), rectangle.getHeight(), degrees);
+	motionColor->setup(now, color, color);
 }
 
-void ofxMotion2D::setup(glm::vec2 pos, glm::vec2 scale, float width, float height) {
+void ofxMotion2D::setup(float now, glm::vec2 pos, glm::vec2 scale, float width, float height) {
 	this->drawMode = NONE;
 	setPointsInterpolatedSize(0);
-	motionTransform->setup(pos, pos, scale, width, height, width, height, 0.0);
-	motionColor->setup(ofColor(0, 0), ofColor(0, 0));
+	motionTransform->setup(now, pos, pos, scale, width, height, width, height, 0.0);
+	motionColor->setup(now, ofColor(0, 0), ofColor(0, 0));
 }
 
 void ofxMotion2D::update(const float currentTime) {

@@ -5,7 +5,10 @@
 
 class MotionTransform2D : public MotionBase {
 public:
-	void setup(glm::vec2 pos, glm::vec2 posInitial, glm::vec2 scale, float width, float height, float widthInitial, float heightInitial, float degrees) {
+	// "now" is the current time of the app clock passed to update().
+	// It lets start*() be called right after setup() without calling update() first.
+	virtual void setup(float now, glm::vec2 pos, glm::vec2 posInitial, glm::vec2 scale, float width, float height, float widthInitial, float heightInitial, float degrees) {
+		this->currentTime = now;
 		this->pos = pos;
 		this->posInitial = posInitial;
 		this->scale = scale;

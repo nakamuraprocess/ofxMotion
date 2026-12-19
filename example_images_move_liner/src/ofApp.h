@@ -16,11 +16,11 @@ class ofApp : public ofBaseApp{
 			NONE = 2
 		};
 
-		float now, delta, fps;
-
 		static const int fishMaxSize = 15;
 		ofImage imageFish[fishMaxSize];
 		ofxMotion2D motion[fishMaxSize];
 		glm::vec2 posFish[fishMaxSize];
 		MoveDirection moveDirection[fishMaxSize];
+
+		float now = 0.0f, delta = 0.0f, fps = 60.0f;
 };

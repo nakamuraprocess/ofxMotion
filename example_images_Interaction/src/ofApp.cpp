@@ -2,7 +2,6 @@
 
 //--------------------------------------------------------------
 void ofApp::setup() {
-	fps = 60;
 	ofSetFrameRate(fps);
 	ofSetVerticalSync(true);
 	delta = 1.0f / fps;
@@ -33,21 +32,21 @@ void ofApp::setup() {
 		imageItems[i].resize(imageItems[i].getWidth() * sizeInit[i], imageItems[i].getHeight() * sizeInit[i]);
 		motions[i].setMotionTransformPtr(new OFX_MOTION_2D::MoveCurve());
 		motions[i].setMotionColorPtr(new DefaultColor());
-		motions[i].setup(ofxMotion2D::DrawMode::IMAGE, &imageItems[i], posInit[i], glm::vec2(1.0, 1.0), imageItems[i].getWidth(), imageItems[i].getHeight(), 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
+		motions[i].setup(now, ofxMotion2D::DrawMode::IMAGE, &imageItems[i], posInit[i], glm::vec2(1.0, 1.0), imageItems[i].getWidth(), imageItems[i].getHeight(), 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0, true);
 	}
 
 	motionPanel.setMotionTransformPtr(new OFX_MOTION_2D::DefaultTransform());
 	motionPanel.setMotionColorPtr(new FadeInFadeOut());
-	motionPanel.setup(ofxMotion2D::DrawMode::IMAGE, &imagePanels[0], glm::vec2(ofGetWidth() * 0.5, ofGetHeight() * 0.5), glm::vec2(1.0, 1.0), imagePanels[0].getWidth() * 0.8, imagePanels[0].getHeight() * 0.8, 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0);
+	motionPanel.setup(now, ofxMotion2D::DrawMode::IMAGE, &imagePanels[0], glm::vec2(ofGetWidth() * 0.5, ofGetHeight() * 0.5), glm::vec2(1.0, 1.0), imagePanels[0].getWidth() * 0.8, imagePanels[0].getHeight() * 0.8, 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0);
 
 	motionModal.setMotionTransformPtr(new OFX_MOTION_2D::DefaultTransform());
 	motionModal.setMotionColorPtr(new FadeInFadeOut());
-	motionModal.setup(ofxMotion2D::DrawMode::RECT, glm::vec2(0, 0), glm::vec2(1.0, 1.0), ofGetWidth(), ofGetHeight(), 0.0f, ofColor(0), ofxMotion2D::AnchorMode::ANCHOR_TOP_LEFT, 0);
+	motionModal.setup(now, ofxMotion2D::DrawMode::RECT, glm::vec2(0, 0), glm::vec2(1.0, 1.0), ofGetWidth(), ofGetHeight(), 0.0f, ofColor(0), ofxMotion2D::AnchorMode::ANCHOR_TOP_LEFT, 0);
 
 	imageClose.load("close.png");
 	motionClose.setMotionTransformPtr(new OFX_MOTION_2D::DefaultTransform());
 	motionClose.setMotionColorPtr(new FadeInFadeOut());
-	motionClose.setup(ofxMotion2D::DrawMode::IMAGE, &imageClose, glm::vec2(ofGetWidth() * 0.5 + 410, 130), glm::vec2(1.0, 1.0), imageClose.getWidth(), imageClose.getHeight(), 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0);
+	motionClose.setup(now, ofxMotion2D::DrawMode::IMAGE, &imageClose, glm::vec2(ofGetWidth() * 0.5 + 410, 130), glm::vec2(1.0, 1.0), imageClose.getWidth(), imageClose.getHeight(), 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0);
 
 	for (int i = 0; i < itemMaxSize; i++) {
 		startMove(i, -1, 1, -1, 1);
