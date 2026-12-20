@@ -35,14 +35,7 @@ namespace OFX_MOTION_2D {
 		}
 
 		void startSineWaveNoise(glm::vec2 radius, float velocity, glm::vec2 posOffset, float duration, float delay, ofxeasing::function easing) {
-			timeRecently = currentTime;
-			posNoiseCursor = pos;
-			radiusStart = radiusEnd = radius;
-			this->velocity = velocity;
-			this->posOffset = posOffset;
-			parameter.startTime = currentTime + delay;
-			parameter.durationTime = duration;
-			parameter.state = RUNNING;
+			startSineWaveNoise(radius, radius, velocity, posOffset, duration, delay, easing);
 		}
 
 		void startSineWaveNoise(glm::vec2 radiusStart, glm::vec2 radiusEnd, float velocity, glm::vec2 posOffset, float duration, float delay, ofxeasing::function easing) {
