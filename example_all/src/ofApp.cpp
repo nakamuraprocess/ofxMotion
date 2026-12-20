@@ -25,7 +25,7 @@ void ofApp::setup(){
 	motionColor.setup(now, ofxMotion2D::DrawMode::RECT, glm::vec2(560, 37), glm::vec2(1.0, 1.0), 15, 275, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_TOP_LEFT, 0, true);
 
 	for (int i = 0; i < 5; i++) {
-		motionSignedNoise[i].setMotionTransformPtr(new OFX_MOTION_2D::SignWaveNoise());
+		motionSignedNoise[i].setMotionTransformPtr(new OFX_MOTION_2D::SineWaveNoise());
 		motionSignedNoise[i].setMotionColorPtr(new DefaultColor());
 		motionSignedNoise[i].setup(now, ofxMotion2D::DrawMode::RECT, glm::vec2(ofRandom(0, 5), ofRandom(0, 5)), glm::vec2(1.0, 1.0), 100, 10, 0.0f, ofColor(ofRandom(0, 255), ofRandom(0, 255), ofRandom(0, 255)), ofxMotion2D::AnchorMode::ANCHOR_CENTER);
 		motionSignedNoise[i].getMotionTransform()->startSignWaveNoise(glm::vec2(275, 275), 0.425, glm::vec2(960, 200), 9999.0);
