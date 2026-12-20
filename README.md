@@ -84,7 +84,7 @@ void ofApp::draw() {
 | `Rotate` | `startRotate()` | Rotation |
 | `Scale` | `startScale()` | Scaling |
 | `Bounce` | `startBounce()` | Bounce |
-| `SignWaveNoise` | `startSignWaveNoise()` | Noise movement based on a sine wave |
+| `SineWaveNoise` | `startSineWaveNoise()` | Noise movement based on a sine wave |
 
 ### Transform (3D) — `OFX_MOTION_3D::`
 
@@ -99,7 +99,7 @@ void ofApp::draw() {
 | --- | --- | --- |
 | `DefaultColor` | — | No color change |
 | `ColorGradation` | `startColorGradation()` | Color gradation |
-| `SineWaveNoise` | `startSineWaveNoise()` | Noise movement based on a sine wave |
+| `FadeInFadeOut` | `startFadeInFadeOut()` / `startFadeOutForce()` | Fade in and fade out |
 
 ## Draw modes
 
