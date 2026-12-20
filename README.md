@@ -99,7 +99,7 @@ void ofApp::draw() {
 | --- | --- | --- |
 | `DefaultColor` | — | No color change |
 | `ColorGradation` | `startColorGradation()` | Color gradation |
-| `FadeInFadeOut` | `startFadeInFadeOut()` / `startFadeOutForce()` | Fade in and fade out |
+| `SineWaveNoise` | `startSineWaveNoise()` | Noise movement based on a sine wave |
 
 ## Draw modes
 
