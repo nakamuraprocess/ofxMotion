@@ -127,8 +127,8 @@ public:
 	virtual void startMoveCurve(glm::vec2 distance, float radius, float duration, float delay, ofxeasing::function easing) {}
 	virtual void startMoveCurve(glm::vec2 posStart, glm::vec2 posEnd, float radius, float duration, float delay, ofxeasing::function easing) {}
 
-	// SignWaveNoise
-	virtual void startSignWaveNoise(glm::vec2 radius, float velociry, glm::vec2 posOffset, float duration) {}
+	// SineWaveNoise
+	virtual void startSineWaveNoise(glm::vec2 radius, float velocity, glm::vec2 posOffset, float duration) {}
 
 	// Rotate
 	virtual void startRotate(float degreesEnd, float anchorPosForRotation, float duration, ofxeasing::function easing) {}

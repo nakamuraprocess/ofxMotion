@@ -232,6 +232,7 @@
     <ClCompile Include="..\src\ofxMotion3D.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\src\motions\2d\SineWaveNoise.h" />
     <ClInclude Include="src\ofApp.h" />
     <ClInclude Include="..\..\ofxEasing\src\ofxEasing.h" />
     <ClInclude Include="..\src\motions\2d\Bounce.h" />
@@ -244,7 +245,6 @@
     <ClInclude Include="..\src\motions\2d\MoveRadial.h" />
     <ClInclude Include="..\src\motions\2d\Rotate.h" />
     <ClInclude Include="..\src\motions\2d\Scale.h" />
-    <ClInclude Include="..\src\motions\2d\SignWaveNoise.h" />
     <ClInclude Include="..\src\motions\3d\DefaultTransform.h" />
     <ClInclude Include="..\src\motions\3d\MoveLiner.h" />
     <ClInclude Include="..\src\motions\base\MotionBase.h" />

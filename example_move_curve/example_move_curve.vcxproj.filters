@@ -86,9 +86,6 @@
     <ClInclude Include="..\src\motions\2d\Scale.h">
       <Filter>addons\ofxMotion\src\motions\2d</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\motions\2d\SignWaveNoise.h">
-      <Filter>addons\ofxMotion\src\motions\2d</Filter>
-    </ClInclude>
     <ClInclude Include="..\src\motions\3d\DefaultTransform.h">
       <Filter>addons\ofxMotion\src\motions\3d</Filter>
     </ClInclude>
@@ -121,6 +118,9 @@
     </ClInclude>
     <ClInclude Include="..\src\ofxMotion3D.h">
       <Filter>addons\ofxMotion\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\2d\SineWaveNoise.h">
+      <Filter>addons\ofxMotion\src\motions\2d</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

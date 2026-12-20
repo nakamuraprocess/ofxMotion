@@ -28,7 +28,7 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startSignWaveNoise(glm::vec2 radius, float velocity, glm::vec2 posOffset, float duration) {
+		void startSineWaveNoise(glm::vec2 radius, float velocity, glm::vec2 posOffset, float duration) {
 			timeRecently = currentTime;
 			posNoiseCursor = pos;
 			this->radius = radius;
