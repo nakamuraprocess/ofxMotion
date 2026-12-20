@@ -22,19 +22,19 @@ public:
 
 	virtual void update(const float currentTime) {}
 
-	glm::vec2 getPos() {
+	glm::vec2 getPos() const {
 		return pos;
 	}
 
-	glm::vec2 getPosInitial() {
+	glm::vec2 getPosInitial() const {
 		return posInitial;
 	}
 
-	glm::vec2 getPosStart() {
+	glm::vec2 getPosStart() const {
 		return posStart;
 	}
 
-	glm::vec2 getPosEnd() {
+	glm::vec2 getPosEnd() const {
 		return posEnd;
 	}
 
@@ -128,7 +128,8 @@ public:
 	virtual void startMoveCurve(glm::vec2 posStart, glm::vec2 posEnd, float radius, float duration, float delay, ofxeasing::function easing) {}
 
 	// SineWaveNoise
-	virtual void startSineWaveNoise(glm::vec2 radius, float velocity, glm::vec2 posOffset, float duration) {}
+	virtual void startSineWaveNoise(glm::vec2 radius, float velocity, glm::vec2 posOffset, float duration, float delay, ofxeasing::function easing) {}
+	virtual void startSineWaveNoise(glm::vec2 radiusStart, glm::vec2 radiusEnd, float velocity, glm::vec2 posOffset, float duration, float delay, ofxeasing::function easing) {}
 
 	// Rotate
 	virtual void startRotate(float degreesEnd, float anchorPosForRotation, float duration, ofxeasing::function easing) {}
