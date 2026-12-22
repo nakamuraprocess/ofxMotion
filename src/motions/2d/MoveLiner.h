@@ -2,7 +2,7 @@
 #include "MotionTransform2D.h"
 
 namespace OFX_MOTION_2D {
-	class MoveLiner : public MotionTransform2D {
+	class MoveLinear : public MotionTransform2D {
 	public:
 		void update(const float currentTime) {
 			this->currentTime = currentTime;
@@ -16,7 +16,7 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startMoveLiner(glm::vec2 distance, float duration, float delay, ofxeasing::function easing) {
+		void startMoveLinear(glm::vec2 distance, float duration, float delay, ofxeasing::function easing) {
 			posStart = pos;
 			posEnd = pos + distance;
 			parameter.startTime = currentTime + delay;
@@ -25,7 +25,7 @@ namespace OFX_MOTION_2D {
 			parameter.state = RUNNING;
 		}
 
-		void startMoveLiner(glm::vec2 posStart, glm::vec2 posEnd, float duration, float delay, ofxeasing::function easing) {
+		void startMoveLinear(glm::vec2 posStart, glm::vec2 posEnd, float duration, float delay, ofxeasing::function easing) {
 			this->posStart = posStart;
 			this->posEnd = posEnd;
 			parameter.startTime = currentTime + delay;
