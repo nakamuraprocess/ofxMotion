@@ -13,11 +13,10 @@
 #include "2d/MoveLiner.h"
 #include "2d/MoveCurve.h"
 #include "2d/MoveRadial.h"
-#include "2d/MoveLinerRotate.h"
-#include "2d/MoveLinerRotateScale.h"
 #include "2d/SineWaveNoise.h"
 #include "2d/Rotate.h"
 #include "2d/Scale.h"
+#include "2d/Parallel.h"
 
 static class ofxMotion2DBackground {
 public:

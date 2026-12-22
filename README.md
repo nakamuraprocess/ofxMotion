@@ -79,12 +79,11 @@ void ofApp::draw() {
 | `MoveCurve` | `startMoveCurve()` | Curved movement |
 | `MoveCircle` | `startMoveCircle()` | Circular movement |
 | `MoveRadial` | `startMoveRadial()` | Radial movement from a center |
-| `MoveLinerRotate` | `startMoveLiner()` / `startRotate()` | Linear movement with rotation |
-| `MoveLinerRotateScale` | `startMoveLiner()` / `startRotate()` / `startScale()` | Linear movement with rotation and scaling |
 | `Rotate` | `startRotate()` | Rotation |
 | `Scale` | `startScale()` | Scaling |
 | `Bounce` | `startBounce()` | Bounce |
 | `SineWaveNoise` | `startSineWaveNoise()` | Noise movement based on a sine wave |
+| `Parallel` | `add()` + the start method of each child | Runs several transform motions at the same time |
 
 ### Transform (3D) — `OFX_MOTION_3D::`
 

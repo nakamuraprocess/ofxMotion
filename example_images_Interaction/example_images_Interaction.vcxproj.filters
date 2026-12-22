@@ -71,10 +71,7 @@
     <ClInclude Include="..\src\motions\2d\MoveLiner.h">
       <Filter>addons\ofxMotion\src\motions\2d</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\motions\2d\MoveLinerRotate.h">
-      <Filter>addons\ofxMotion\src\motions\2d</Filter>
-    </ClInclude>
-    <ClInclude Include="..\src\motions\2d\MoveLinerRotateScale.h">
+    <ClInclude Include="..\src\motions\2d\Parallel.h">
       <Filter>addons\ofxMotion\src\motions\2d</Filter>
     </ClInclude>
     <ClInclude Include="..\src\motions\2d\MoveRadial.h">

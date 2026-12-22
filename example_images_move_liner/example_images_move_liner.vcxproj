@@ -240,8 +240,7 @@
     <ClInclude Include="..\src\motions\2d\MoveCircle.h" />
     <ClInclude Include="..\src\motions\2d\MoveCurve.h" />
     <ClInclude Include="..\src\motions\2d\MoveLiner.h" />
-    <ClInclude Include="..\src\motions\2d\MoveLinerRotate.h" />
-    <ClInclude Include="..\src\motions\2d\MoveLinerRotateScale.h" />
+    <ClInclude Include="..\src\motions\2d\Parallel.h" />
     <ClInclude Include="..\src\motions\2d\MoveRadial.h" />
     <ClInclude Include="..\src\motions\2d\Rotate.h" />
     <ClInclude Include="..\src\motions\2d\Scale.h" />
