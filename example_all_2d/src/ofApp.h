@@ -89,7 +89,7 @@ private:
 	std::array<ofxMotion2D, 8> motionSpiral;
 	std::array<ofxMotion2D, 4> motionRotate;
 	ofxMotion2D motionScale;
-	std::array<ofxMotion2D, 2> motionBounce;
+	std::array<ofxMotion2D, 3> motionBounce;
 	std::array<ofxMotion2D, 2> motionOscillate;
 	ofxMotion2D motionShake;
 	ofxMotion2D motionSpring;

@@ -126,12 +126,11 @@ void ofApp::setup() {
 
 	// Bounce
 	c = cellCenter(CELL_BOUNCE);
-	glm::vec2 bounceSize[2] = { glm::vec2(100, 50), glm::vec2(60, 30) };
 	for (int i = 0; i < (int)motionBounce.size(); i++) {
 		auto& m = add(motionBounce[i]);
 		m.setMotionTransform(std::make_unique<OFX_MOTION_2D::Bounce>());
 		m.setMotionColor(std::make_unique<DefaultColor>());
-		m.setup(now, DM::CIRCLE, glm::vec2(c.x - 60 + 130 * i, c.y), one, bounceSize[i].x, bounceSize[i].y, 0.0f, randomColor(), AM::ANCHOR_CENTER, 0, true);
+		m.setup(now, DM::CIRCLE, glm::vec2(c.x - 100 + 100 * i, c.y + 70), one, 40, 40, 0.0f, randomColor(), AM::ANCHOR_CENTER, 0, true);
 	}
 
 	// Oscillate (a swinging bar and a beating circle)
@@ -400,9 +399,9 @@ void ofApp::startAll() {
 	// Scale
 	motionScale.getMotionTransform()->startScale(glm::vec2(1.0, 1.0), glm::vec2(4.0, 4.0), 0.5, 0.0, ofxeasing::quart::easeOut);
 
-	// Bounce
-	for (auto& m : motionBounce) {
-		m.getMotionTransform()->startBounce();
+	// Bounce (one after another)
+	for (int i = 0; i < (int)motionBounce.size(); i++) {
+		motionBounce[i].getMotionTransform()->startBounce(glm::vec2(0, -140), 3, 1.8, 0.15 * i);
 	}
 
 	// Oscillate (the swing fades out, the beat keeps the same size)

@@ -128,7 +128,7 @@ public:
 
 
 	// Bounce
-	virtual void startBounce() {}
+	virtual void startBounce(glm::vec2 height, int count, float duration, float delay) {}
 
 	// MoveCircle
 	virtual void startMoveCircle(float radian, glm::vec2 radius, float duration, float delay, ofxeasing::function easing) {}
