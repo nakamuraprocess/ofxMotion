@@ -29,7 +29,7 @@ void ofApp::setup(){
 	int groupLeft[9] = { 0, 1, 2, 3, 4, 5, 9, 10, 11 };
 
 	for (int i = 0; i < fishMaxSize; i++) {
-		motion[i].setMotionTransformPtr(new OFX_MOTION_2D::MoveLiner());
+		motion[i].setMotionTransformPtr(new OFX_MOTION_2D::MoveLinear());
 		motion[i].setMotionColorPtr(new DefaultColor());
 		motion[i].setup(now, ofxMotion2D::DrawMode::IMAGE, &imageFish[i], posFish[i], glm::vec2(1.0, 1.0), imageFish[i].getWidth(), imageFish[i].getHeight(), 0.0f, ofxMotion2D::AnchorMode::ANCHOR_CENTER, 0);
 		
@@ -51,10 +51,10 @@ void ofApp::setup(){
 			delay = 1.5;
 		}
 		if (moveDirection[i] == RIGHT) {
-			motion[i].getMotionTransform()->startMoveLiner(glm::vec2(100, 0), duration, delay, ofxeasing::quint::easeOut);
+			motion[i].getMotionTransform()->startMoveLinear(glm::vec2(100, 0), duration, delay, ofxeasing::quint::easeOut);
 		}
 		if (moveDirection[i] == LEFT) {
-			motion[i].getMotionTransform()->startMoveLiner(glm::vec2(-100, 0), duration, delay, ofxeasing::quint::easeOut);
+			motion[i].getMotionTransform()->startMoveLinear(glm::vec2(-100, 0), duration, delay, ofxeasing::quint::easeOut);
 		}
 	}
 }
@@ -86,10 +86,10 @@ void ofApp::update(){
 				delay = 1.5;
 			}
 			if (moveDirection[i] == RIGHT) {
-				motion[i].getMotionTransform()->startMoveLiner(glm::vec2(100, 0), duration, delay, ofxeasing::quint::easeOut);
+				motion[i].getMotionTransform()->startMoveLinear(glm::vec2(100, 0), duration, delay, ofxeasing::quint::easeOut);
 			}
 			else if (moveDirection[i] == LEFT) {
-				motion[i].getMotionTransform()->startMoveLiner(glm::vec2(-100, 0), duration, delay, ofxeasing::quint::easeOut);
+				motion[i].getMotionTransform()->startMoveLinear(glm::vec2(-100, 0), duration, delay, ofxeasing::quint::easeOut);
 			}
 		}
 	}
