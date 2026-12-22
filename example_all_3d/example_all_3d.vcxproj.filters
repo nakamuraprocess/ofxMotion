@@ -19,34 +19,34 @@
       <UniqueIdentifier>{d8376475-7454-4a24-b08a-aac121d3ad6f}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons">
-      <UniqueIdentifier>{F90E0232--493-4-45-37-B-031-49BBDDBEB6D3}</UniqueIdentifier>
+      <UniqueIdentifier>{E608301E--919-E-43-57-8-6C8-585D17F93F18}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons\ofxEasing">
-      <UniqueIdentifier>{E53DF0AC--81F-B-4C-4D-A-349-61B15BF7EB2B}</UniqueIdentifier>
+      <UniqueIdentifier>{4FCF4311--5ED-4-44-6C-B-DB6-DAC8B4B719BA}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons\ofxEasing\src">
-      <UniqueIdentifier>{0D3A7D1C--6F0-4-4A-84-9-AA2-2C28561223C5}</UniqueIdentifier>
+      <UniqueIdentifier>{09834A05--815-8-49-78-8-08C-84705734E131}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons\ofxMotion">
-      <UniqueIdentifier>{32C84C78--586-8-48-1B-8-339-89BDF3EFC30C}</UniqueIdentifier>
+      <UniqueIdentifier>{2BE281FC--2A2-1-45-23-8-154-2D11E334BA2C}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons\ofxMotion\src">
-      <UniqueIdentifier>{A7386A99--4D9-5-4E-42-A-5E2-5A4FCDEAFF3F}</UniqueIdentifier>
+      <UniqueIdentifier>{875BEDBF--E34-A-46-FC-9-556-300ACCCBAFCD}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons\ofxMotion\src\motions">
-      <UniqueIdentifier>{D107F293--8F6-2-40-1E-A-30D-4592A5B059D4}</UniqueIdentifier>
+      <UniqueIdentifier>{A187ADFE--AFE-C-40-25-9-241-094A2B9E14CA}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons\ofxMotion\src\motions\2d">
-      <UniqueIdentifier>{C82B8B3A--9E3-B-48-32-9-EE8-CB2F4B42DA1C}</UniqueIdentifier>
+      <UniqueIdentifier>{AFE8644B--947-1-4B-A2-8-2F9-3C1AD614FD04}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons\ofxMotion\src\motions\3d">
-      <UniqueIdentifier>{49AF24BC--FB7-0-41-D5-8-1C4-BFCA3F471F0A}</UniqueIdentifier>
+      <UniqueIdentifier>{4869910E--990-2-4C-36-B-7A7-4961E97BDE4B}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons\ofxMotion\src\motions\base">
-      <UniqueIdentifier>{0D7FD366--351-C-43-3B-9-820-DE5AB8E058F0}</UniqueIdentifier>
+      <UniqueIdentifier>{B3220B06--75F-F-42-BF-9-E31-C03C19958C16}</UniqueIdentifier>
     </Filter>
     <Filter Include="addons\ofxMotion\src\motions\color">
-      <UniqueIdentifier>{E70EDAC0--79F-7-4B-A6-B-211-BE30A3DE4C71}</UniqueIdentifier>
+      <UniqueIdentifier>{E838675D--8FC-9-4C-73-A-BA8-13E8B89D8FE9}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
