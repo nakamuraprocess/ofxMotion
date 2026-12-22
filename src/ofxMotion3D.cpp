@@ -142,6 +142,10 @@ glm::vec3 ofxMotion3D::getSize() const {
 	return size;
 }
 
+ofxMotion3D::DrawMode ofxMotion3D::getDrawMode() const {
+	return drawMode;
+}
+
 glm::mat4 ofxMotion3D::getTransformMatrix() const {
 	glm::mat4 matrix = glm::translate(glm::mat4(1.0f), motionTransform->getPos());
 	matrix = matrix * glm::mat4_cast(motionTransform->getOrientation());

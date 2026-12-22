@@ -78,6 +78,7 @@ public:
 	glm::vec3 getScale() const;
 	glm::quat getOrientation() const;
 	glm::vec3 getSize() const;
+	DrawMode getDrawMode() const;
 	glm::mat4 getTransformMatrix() const;  // position * orientation * scale
 	MotionBase::MotionState getStateMotionTransform() const;
 	MotionBase::MotionState getStateMotionColor() const;
