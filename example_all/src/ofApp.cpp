@@ -35,7 +35,7 @@ void ofApp::setup() {
 	c = cellCenter(0);
 	for (int i = 0; i < (int)motionMoveLiner.size(); i++) {
 		auto& m = add(motionMoveLiner[i]);
-		m.setMotionTransform(std::make_unique<OFX_MOTION_2D::MoveLiner>());
+		m.setMotionTransform(std::make_unique<OFX_MOTION_2D::MoveLinear>());
 		m.setMotionColor(std::make_unique<DefaultColor>());
 		m.setup(now, DM::RECT, glm::vec2(c.x - 140, c.y - 75 + 30 * i), one, 16, 16, 0.0f, randomColor(), AM::ANCHOR_CENTER, 0, true);
 	}
@@ -199,7 +199,7 @@ void ofApp::setup() {
 	// 19: Parallel (MoveLiner + Rotate + Scale at the same time)
 	c = cellCenter(19);
 	auto parallel = std::make_unique<OFX_MOTION_2D::Parallel>();
-	parallelLiner = parallel->add(std::make_unique<OFX_MOTION_2D::MoveLiner>());
+	parallelLiner = parallel->add(std::make_unique<OFX_MOTION_2D::MoveLinear>());
 	parallelRotate = parallel->add(std::make_unique<OFX_MOTION_2D::Rotate>());
 	parallelScale = parallel->add(std::make_unique<OFX_MOTION_2D::Scale>());
 	add(motionParallel);
@@ -249,7 +249,7 @@ void ofApp::startAll() {
 	};
 	for (int i = 0; i < (int)motionMoveLiner.size(); i++) {
 		float y = c.y - 75 + 30 * i;
-		motionMoveLiner[i].getMotionTransform()->startMoveLiner(glm::vec2(c.x - 140, y), glm::vec2(c.x + 140, y), 1.0, 0.0, linerEasings[i]);
+		motionMoveLiner[i].getMotionTransform()->startMoveLinear(glm::vec2(c.x - 140, y), glm::vec2(c.x + 140, y), 1.0, 0.0, linerEasings[i]);
 	}
 
 	// 1: MoveCurve
@@ -346,7 +346,7 @@ void ofApp::startAll() {
 	c = cellCenter(19);
 	glm::vec2 left(c.x - 120, c.y);
 	glm::vec2 right(c.x + 120, c.y);
-	parallelLiner->startMoveLiner(bToggle ? left : right, bToggle ? right : left, 1.2, 0.0, ofxeasing::cubic::easeInOut);
+	parallelLiner->startMoveLinear(bToggle ? left : right, bToggle ? right : left, 1.2, 0.0, ofxeasing::cubic::easeInOut);
 	parallelRotate->startRotate(0.0, 360.0, 0.0, 1.2, ofxeasing::cubic::easeInOut);
 	parallelScale->startScale(glm::vec2(1.0, 1.0), glm::vec2(2.0, 2.0), 1.2, 0.0, ofxeasing::cubic::easeInOut);
 }

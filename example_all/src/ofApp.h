@@ -61,7 +61,7 @@ private:
 	ofxMotion2D motionColorGradation;
 	ofxMotion2D motionFadeInFadeOut;
 	ofxMotion2D motionParallel;
-	OFX_MOTION_2D::MoveLiner* parallelLiner = nullptr;
+	OFX_MOTION_2D::MoveLinear* parallelLiner = nullptr;
 	OFX_MOTION_2D::Rotate* parallelRotate = nullptr;
 	OFX_MOTION_2D::Scale* parallelScale = nullptr;
 
