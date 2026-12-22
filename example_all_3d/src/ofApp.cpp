@@ -234,7 +234,7 @@ void ofApp::startAll() {
 	c = cellCenter(CELL_MOVE_CURVE);
 	glm::vec3 bulges[] = { glm::vec3(0, -90, 0), glm::vec3(0, 0, 250) };
 	for (int i = 0; i < (int)motionMoveCurve.size(); i++) {
-		motionMoveCurve[i].getMotionTransform()->startMoveCurve(c + glm::vec3(-150, 0, 0), c + glm::vec3(150, 0, 0), bulges[i], 1.5, 0.0, ofxeasing::cubic::easeInOut);
+		motionMoveCurve[i].getMotionTransform()->startMoveCurve(c + glm::vec3(-150, 0, 0), c + glm::vec3(150, 40 * i, 0), bulges[i], 1.5, 0.0, ofxeasing::cubic::easeInOut);
 	}
 
 	// Path (a loop that also goes into the depth)
