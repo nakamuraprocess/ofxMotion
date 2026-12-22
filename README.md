@@ -155,7 +155,7 @@ Images, textures and FBOs use only the alpha of the color motion by default. Cal
 | `example_all` | All motions |
 | `example_anchor` | Anchor modes |
 | `example_images_Interaction` | Image motions with mouse interaction |
-| `example_images_move_liner` | Linear movement of images |
+| `example_images_move_linear` | Linear movement of images |
 | `example_move_curve` | Curved movement |
 
 ## License
