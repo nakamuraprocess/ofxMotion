@@ -116,6 +116,42 @@
     <ClInclude Include="..\src\motions\3d\MoveLinear.h">
       <Filter>addons\ofxMotion\src\motions\3d</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\motions\3d\Spin.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\Scale.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\MoveCurve.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\Orbit.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\Path.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\Oscillate.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\SineWaveNoise.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\Bounce.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\Shake.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\Helix.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\LookAt.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\3d\Parallel.h">
+      <Filter>addons\ofxMotion\src\motions\3d</Filter>
+    </ClInclude>
     <ClInclude Include="..\src\motions\base\MotionBase.h">
       <Filter>addons\ofxMotion\src\motions\base</Filter>
     </ClInclude>

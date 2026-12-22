@@ -119,6 +119,22 @@ Use `bStateDisplay` (the last argument of `setup()`) to keep drawing a motion af
 | --- | --- | --- |
 | `DefaultTransform` | — | No motion |
 | `MoveLinear` | `startMoveLinear()` | Linear movement |
+| `Spin` | `startSpin()` | Rotation around an axis |
+| `Scale` | `startScale()` | Scaling on each axis |
+| `MoveCurve` | `startMoveCurve()` | Movement bulging in a given direction |
+| `Orbit` | `startOrbit()` | Revolution around a point on any axis |
+| `Path` | `startPath()` | Movement along a path of 3D points |
+| `Oscillate` | `startOscillate()` | Back-and-forth movement of position, rotation or scale |
+| `SineWaveNoise` | `startSineWaveNoise()` | Wandering with 3D noise |
+| `Bounce` | `startBounce()` | Bouncing that gets lower until it stops |
+| `Shake` | `startShake()` | Shaking that fades out |
+| `Helix` | `startHelix()` | Movement along a helix |
+| `LookAt` | `startLookAt()` | Turning to face a target |
+| `Parallel` | — | Runs several motions at the same time |
+
+`ofxMotion3D::setup()` takes a draw mode (`BOX`, `SPHERE`, `ICO_SPHERE`, `CONE`, `CYLINDER`, `PLANE`, `MESH`, `NONE`) and `draw()` draws the shape.
+Use `begin()` / `end()` to draw your own shapes with the position, orientation and scale of the motion.
+The orientation is held as a quaternion (`glm::quat`). `Path` (with `bOrient`) and `LookAt` turn the forward axis (`setForwardAxis()`, default +X) toward the target.
 
 ### Color
 
