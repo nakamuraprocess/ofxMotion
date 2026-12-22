@@ -10,14 +10,14 @@ namespace OFX_MOTION_2D {
 	//   stiffness 200, damping 10 : bouncy
 	class Spring : public MotionTransform2D {
 	private:
-		glm::vec2 target;
+		glm::vec2 target = glm::vec2(0, 0);
 		glm::vec2 velocity = glm::vec2(0, 0);
 		float stiffness = 170.0f;
 		float damping = 26.0f;
 		float timeRecently = 0.0f;
 
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float dt = ofClamp(currentTime - timeRecently, 0.0, 0.1);
@@ -45,7 +45,7 @@ namespace OFX_MOTION_2D {
 		}
 
 		// target : position to move to (absolute coordinates)
-		void startSpring(glm::vec2 target, float stiffness, float damping, float delay) {
+		void startSpring(glm::vec2 target, float stiffness, float damping, float delay) override {
 			this->target = target;
 			this->stiffness = stiffness;
 			this->damping = damping;

@@ -4,11 +4,11 @@
 namespace OFX_MOTION_2D {
 	class MoveCurve : public MotionTransform2D {
 	private:
-		float radius;
+		float radius = 0.0f;
 		float radian = 0.0;
 
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -19,15 +19,15 @@ namespace OFX_MOTION_2D {
 				pos.y = ofxeasing::map_clamp(time, 0.0, parameter.durationTime, posStart.y, posEnd.y, parameter.easing);
 				radian = ofxeasing::map_clamp(time, 0.0, parameter.durationTime, 0.0, PI, parameter.easing);
 
-				float theta = PI / 2.0;
-				glm::vec2 targetDirection = normalize(posEnd - posStart);
-				glm::vec2 normalizeDirection = glm::vec2(targetDirection.x * cos(theta) - targetDirection.y * sin(theta), targetDirection.x * sin(theta) + targetDirection.y * cos(theta));
-				normalizeDirection = normalize(normalizeDirection);
-				pos += sin(radian) * radius * normalizeDirection;
+				// Bulge perpendicular to the direction of travel (the direction rotated by 90 degrees)
+				glm::vec2 direction = glm::normalize(posEnd - posStart);
+				glm::vec2 perpendicular(-direction.y, direction.x);
+				float bulge = std::sin(radian) * radius;
+				pos += bulge * perpendicular;
 			}
 		}
 
-		void startMoveCurve(glm::vec2 distance, float radius, float duration, float delay, ofxeasing::function easing) {
+		void startMoveCurve(glm::vec2 distance, float radius, float duration, float delay, ofxeasing::function easing) override {
 			posStart = pos;
 			this->radius = radius;
 			posEnd = pos + distance;
@@ -37,7 +37,7 @@ namespace OFX_MOTION_2D {
 			parameter.state = RUNNING;
 		}
 
-		void startMoveCurve(glm::vec2 posStart, glm::vec2 posEnd, float radius, float duration, float delay, ofxeasing::function easing) {
+		void startMoveCurve(glm::vec2 posStart, glm::vec2 posEnd, float radius, float duration, float delay, ofxeasing::function easing) override {
 			this->posStart = posStart;
 			this->posEnd = posEnd;
 			this->radius = radius;

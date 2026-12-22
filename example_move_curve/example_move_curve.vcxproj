@@ -239,7 +239,7 @@
     <ClInclude Include="..\src\motions\2d\DefaultTransform.h" />
     <ClInclude Include="..\src\motions\2d\MoveCircle.h" />
     <ClInclude Include="..\src\motions\2d\MoveCurve.h" />
-    <ClInclude Include="..\src\motions\2d\MoveLiner.h" />
+    <ClInclude Include="..\src\motions\2d\MoveLinear.h" />
     <ClInclude Include="..\src\motions\2d\Parallel.h" />
     <ClInclude Include="..\src\motions\2d\Oscillate.h" />
     <ClInclude Include="..\src\motions\2d\Shake.h" />
@@ -254,7 +254,7 @@
     <ClInclude Include="..\src\motions\2d\Rotate.h" />
     <ClInclude Include="..\src\motions\2d\Scale.h" />
     <ClInclude Include="..\src\motions\3d\DefaultTransform.h" />
-    <ClInclude Include="..\src\motions\3d\MoveLiner.h" />
+    <ClInclude Include="..\src\motions\3d\MoveLinear.h" />
     <ClInclude Include="..\src\motions\base\MotionBase.h" />
     <ClInclude Include="..\src\motions\base\MotionColor.h" />
     <ClInclude Include="..\src\motions\base\MotionTransform2D.h" />

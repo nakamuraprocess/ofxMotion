@@ -6,13 +6,13 @@ namespace OFX_MOTION_2D {
 	// The easing controls how the shaking fades out. When finished, the position returns to the start.
 	class Shake : public MotionTransform2D {
 	private:
-		glm::vec2 amplitude;
+		glm::vec2 amplitude = glm::vec2(0, 0);
 		float frequency = 20.0f;
-		glm::vec2 posBase;
+		glm::vec2 posBase = glm::vec2(0, 0);
 		float seed = 0.0f;
 
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -32,7 +32,7 @@ namespace OFX_MOTION_2D {
 
 		// amplitude : maximum offset in px
 		// frequency : how fast it shakes (higher is faster)
-		void startShake(glm::vec2 amplitude, float frequency, float duration, float delay, ofxeasing::function easing) {
+		void startShake(glm::vec2 amplitude, float frequency, float duration, float delay, ofxeasing::function easing) override {
 			this->amplitude = amplitude;
 			this->frequency = frequency;
 			posBase = pos;

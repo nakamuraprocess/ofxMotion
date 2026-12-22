@@ -4,7 +4,7 @@
 namespace OFX_MOTION_2D {
 	class Rotate : public MotionTransform2D {
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -15,7 +15,7 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startRotate(float distance, float anchorPosForRotation, float duration, ofxeasing::function easing) {
+		void startRotate(float distance, float anchorPosForRotation, float duration, ofxeasing::function easing) override {
 			degreesStart = degrees;
 			this->anchorPosForRotation = anchorPosForRotation;
 			degreesEnd = degrees + distance;
@@ -26,7 +26,7 @@ namespace OFX_MOTION_2D {
 			parameter.state = RUNNING;
 		}
 
-		void startRotate(float degreesStart, float degreesEnd, float anchorPosForRotation, float duration, ofxeasing::function easing) {
+		void startRotate(float degreesStart, float degreesEnd, float anchorPosForRotation, float duration, ofxeasing::function easing) override {
 			this->degreesStart = degreesStart;
 			this->degreesEnd = degreesEnd;
 			this->anchorPosForRotation = anchorPosForRotation;

@@ -7,11 +7,11 @@ namespace OFX_MOTION_2D {
 	// Each call flips from the current state, so calling it again flips the object back.
 	class Flip : public MotionTransform2D {
 	private:
-		glm::vec2 flipStart;
-		glm::vec2 flipEnd;
+		glm::vec2 flipStart = glm::vec2(0, 0);
+		glm::vec2 flipEnd = glm::vec2(0, 0);
 
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -23,7 +23,7 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startFlip(bool bHorizontal, float duration, float delay, ofxeasing::function easing) {
+		void startFlip(bool bHorizontal, float duration, float delay, ofxeasing::function easing) override {
 			flipStart = flip;
 			flipEnd = flip;
 			if (bHorizontal) {

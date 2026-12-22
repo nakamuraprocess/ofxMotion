@@ -49,13 +49,14 @@ float now = 0.0f;
 ```cpp
 // ofApp.cpp
 void ofApp::setup() {
-    motion.setMotionTransformPtr(new OFX_MOTION_2D::MoveLiner());
-    motion.setMotionColorPtr(new DefaultColor());
-    motion.setup(ofxMotion2D::DrawMode::RECT, glm::vec2(100, 100), glm::vec2(1.0, 1.0),
+    motion.setMotionTransform(std::make_unique<OFX_MOTION_2D::MoveLinear>());
+    motion.setMotionColor(std::make_unique<DefaultColor>());
+    // Pass the current time of your clock, so start*() can be called right after setup()
+    motion.setup(now, ofxMotion2D::DrawMode::RECT, glm::vec2(100, 100), glm::vec2(1.0, 1.0),
                  50, 50, 0.0f, ofColor(255, 0, 0), ofxMotion2D::AnchorMode::ANCHOR_CENTER);
 
     // Move 500px to the right in 2 seconds
-    motion.getMotionTransform()->startMoveLiner(glm::vec2(500, 0), 2.0, 0.0, ofxeasing::cubic::easeOut);
+    motion.getMotionTransform()->startMoveLinear(glm::vec2(500, 0), 2.0, 0.0, ofxeasing::cubic::easeOut);
 }
 
 void ofApp::update() {
@@ -68,6 +69,24 @@ void ofApp::draw() {
 }
 ```
 
+### Removing finished motions
+
+`isAlive()` returns `false` when both the transform motion and the color motion are `DONE`.
+`isAliveMotionTransform()` and `isAliveMotionColor()` return the alive state of each motion.
+They are updated in `update()`, so finished instances can be removed from a container at any time.
+
+A motion that is never started (such as `DefaultColor`) never becomes `DONE`, so `isAlive()` stays `true`.
+In that case, use the alive state of the motion you started, such as `isAliveMotionTransform()`.
+
+```cpp
+std::vector<std::unique_ptr<ofxMotion2D>> motions;
+
+motions.erase(std::remove_if(motions.begin(), motions.end(),
+    [](const auto& m) { return !m->isAlive(); }), motions.end());
+```
+
+Use `bStateDisplay` (the last argument of `setup()`) to keep drawing a motion after it has finished.
+
 ## Motions
 
 ### Transform (2D) — `OFX_MOTION_2D::`
@@ -75,7 +94,7 @@ void ofApp::draw() {
 | Class | Start method | Description |
 | --- | --- | --- |
 | `DefaultTransform` | — | No motion |
-| `MoveLiner` | `startMoveLiner()` | Linear movement |
+| `MoveLinear` | `startMoveLinear()` | Linear movement |
 | `MoveCurve` | `startMoveCurve()` | Curved movement |
 | `MoveCircle` | `startMoveCircle()` | Circular movement |
 | `MoveRadial` | `startMoveRadial()` | Radial movement from a center |
@@ -99,7 +118,7 @@ void ofApp::draw() {
 | Class | Start method | Description |
 | --- | --- | --- |
 | `DefaultTransform` | — | No motion |
-| `MoveLiner` | `startMoveLiner()` | Linear movement |
+| `MoveLinear` | `startMoveLinear()` | Linear movement |
 
 ### Color
 

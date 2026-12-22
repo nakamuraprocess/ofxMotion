@@ -7,12 +7,12 @@ namespace OFX_MOTION_2D {
 	// If bOrient is true, the object turns to face the direction of travel.
 	class Projectile : public MotionTransform2D {
 	private:
-		glm::vec2 velocity;
-		glm::vec2 gravity;
+		glm::vec2 velocity = glm::vec2(0, 0);
+		glm::vec2 gravity = glm::vec2(0, 0);
 		bool bOrient = false;
 
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -29,7 +29,7 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startProjectile(glm::vec2 velocity, glm::vec2 gravity, bool bOrient, float duration, float delay) {
+		void startProjectile(glm::vec2 velocity, glm::vec2 gravity, bool bOrient, float duration, float delay) override {
 			posStart = pos;
 			degreesStart = degrees;
 			this->velocity = velocity;

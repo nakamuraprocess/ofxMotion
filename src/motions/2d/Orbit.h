@@ -8,14 +8,14 @@ namespace OFX_MOTION_2D {
 	// bRotateWithOrbit : true also turns the object itself, like the Moon always facing the Earth
 	class Orbit : public MotionTransform2D {
 	private:
-		glm::vec2 center;
+		glm::vec2 center = glm::vec2(0, 0);
 		float radianStart = 0.0f;
 		float radius = 0.0f;
 		float sweepRadian = 0.0f;
 		bool bRotateWithOrbit = false;
 
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -30,7 +30,7 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startOrbit(glm::vec2 center, float sweepDegrees, bool bRotateWithOrbit, float duration, float delay, ofxeasing::function easing) {
+		void startOrbit(glm::vec2 center, float sweepDegrees, bool bRotateWithOrbit, float duration, float delay, ofxeasing::function easing) override {
 			this->center = center;
 			glm::vec2 offset = pos - center;
 			radius = glm::length(offset);

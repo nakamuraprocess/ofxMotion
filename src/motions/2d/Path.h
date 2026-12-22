@@ -46,7 +46,7 @@ namespace OFX_MOTION_2D {
 		}
 
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -64,7 +64,7 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startPath(const std::vector<glm::vec2>& points, bool bSmooth, bool bOrient, float duration, float delay, ofxeasing::function easing) {
+		void startPath(const std::vector<glm::vec2>& points, bool bSmooth, bool bOrient, float duration, float delay, ofxeasing::function easing) override {
 			if (points.size() < 2) {
 				return;
 			}

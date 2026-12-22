@@ -16,62 +16,68 @@ void ofxMotion2D::setMotionColor(std::unique_ptr<MotionColor> ptr) {
 	motionColor = std::move(ptr);
 }
 
-void ofxMotion2D::setup(float now, DrawMode drawMode, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
+void ofxMotion2D::setupCommon(float now, DrawMode drawMode, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
 	this->drawMode = drawMode;
 	this->anchor = anchor;
 	this->bStateDisplay = bStateDisplay;
+	bStateAliveTransform = true;
+	bStateAliveColor = true;
 	setPointsInterpolatedSize(pointsInterpolatedMaxSize);
 	motionTransform->setup(now, pos, pos, scale, width, height, width, height, degrees);
 	motionColor->setup(now, color, color);
+}
+
+void ofxMotion2D::setup(float now, DrawMode drawMode, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
+	setupCommon(now, drawMode, pos, scale, width, height, degrees, color, anchor, pointsInterpolatedMaxSize, bStateDisplay);
 }
 
 void ofxMotion2D::setup(float now, DrawMode drawMode, ofImage* image, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
-	this->drawMode = drawMode;
 	this->image = image;
-	this->anchor = anchor;
-	this->bStateDisplay = bStateDisplay;
-	setPointsInterpolatedSize(pointsInterpolatedMaxSize);
-	motionTransform->setup(now, pos, pos, scale, width, height, width, height, degrees);
-	motionColor->setup(now, ofColor(255), ofColor(255));
+	setupCommon(now, drawMode, pos, scale, width, height, degrees, ofColor(255), anchor, pointsInterpolatedMaxSize, bStateDisplay);
 }
 
 void ofxMotion2D::setup(float now, DrawMode drawMode, ofTexture* texture, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
-	this->drawMode = drawMode;
 	this->texture = texture;
-	this->anchor = anchor;
-	this->bStateDisplay = bStateDisplay;
-	setPointsInterpolatedSize(pointsInterpolatedMaxSize);
-	motionTransform->setup(now, pos, pos, scale, width, height, width, height, degrees);
-	motionColor->setup(now, ofColor(255), ofColor(255));
+	setupCommon(now, drawMode, pos, scale, width, height, degrees, ofColor(255), anchor, pointsInterpolatedMaxSize, bStateDisplay);
 }
 
-void ofxMotion2D::setup(float now, DrawMode drawMode, ofTrueTypeFont* ttf, string strText, glm::vec2 pos, glm::vec2 scale, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
-	this->drawMode = drawMode;
+void ofxMotion2D::setup(float now, DrawMode drawMode, ofTrueTypeFont* ttf, const std::string& strText, glm::vec2 pos, glm::vec2 scale, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay) {
 	this->ttf = ttf;
 	this->strText = strText;
-	this->anchor = anchor;
-	this->bStateDisplay = bStateDisplay;
-	setPointsInterpolatedSize(pointsInterpolatedMaxSize);
 	ofRectangle rectangle = ttf->getStringBoundingBox(strText, 0, 0);
-	motionTransform->setup(now, pos, pos, scale, rectangle.getWidth(), rectangle.getHeight(), rectangle.getWidth(), rectangle.getHeight(), degrees);
-	motionColor->setup(now, color, color);
+	setupCommon(now, drawMode, pos, scale, rectangle.getWidth(), rectangle.getHeight(), degrees, color, anchor, pointsInterpolatedMaxSize, bStateDisplay);
 }
 
 void ofxMotion2D::setup(float now, glm::vec2 pos, glm::vec2 scale, float width, float height) {
-	this->drawMode = NONE;
-	setPointsInterpolatedSize(0);
-	motionTransform->setup(now, pos, pos, scale, width, height, width, height, 0.0);
-	motionColor->setup(now, ofColor(0, 0), ofColor(0, 0));
+	setupCommon(now, NONE, pos, scale, width, height, 0.0f, ofColor(0, 0), anchor, 0, false);
 }
 
 void ofxMotion2D::update(const float currentTime) {
 	motionTransform->update(currentTime);
 	motionColor->update(currentTime);
+	updateStateAlive();
 	updateInterpolatedPoints();
 }
 
+void ofxMotion2D::updateStateAlive() {
+	bStateAliveTransform = motionTransform->getState() != MotionBase::DONE;
+	bStateAliveColor = motionColor->getState() != MotionBase::DONE;
+}
+
+bool ofxMotion2D::isAlive() const {
+	return bStateAliveTransform || bStateAliveColor;
+}
+
+bool ofxMotion2D::isAliveMotionTransform() const {
+	return bStateAliveTransform;
+}
+
+bool ofxMotion2D::isAliveMotionColor() const {
+	return bStateAliveColor;
+}
+
 void ofxMotion2D::draw() {
-	if (motionTransform->getState() == MotionTransform2D::RUNNING || motionColor->getState() == MotionColor::RUNNING || bStateDisplay) {
+	if (motionTransform->getState() == MotionBase::RUNNING || motionColor->getState() == MotionBase::RUNNING || bStateDisplay) {
 		ofPushStyle();
 		if (drawMode == IMAGE || drawMode == TEXTURE || drawMode == FBO) {
 			ofSetColor(255, motionColor->getColor().a);
@@ -186,11 +192,11 @@ glm::vec2 ofxMotion2D::getAnchorPos(float width, float height) const {
 	return anchorPos;
 }
 
-glm::vec2 ofxMotion2D::getPos() {
+glm::vec2 ofxMotion2D::getPos() const {
 	return motionTransform->getPos();
 }
 
-glm::vec2 ofxMotion2D::getPoint(PointLocation pointLocation) {
+glm::vec2 ofxMotion2D::getPoint(PointLocation pointLocation) const {
 	float width = motionTransform->getWidth();
 	float height = motionTransform->getHeight();
 	glm::vec2 anchorPos = getAnchorPos(width, height);
@@ -211,31 +217,31 @@ glm::vec2 ofxMotion2D::getPoint(PointLocation pointLocation) {
 	return point;
 }
 
-MotionTransform2D::MotionState ofxMotion2D::getStateMotionTransform() {
+MotionBase::MotionState ofxMotion2D::getStateMotionTransform() const {
 	return motionTransform->getState();
 }
 
-MotionColor::MotionState ofxMotion2D::getStateMotionColor() {
+MotionBase::MotionState ofxMotion2D::getStateMotionColor() const {
 	return motionColor->getState();
 }
 
-MotionTransform2D* ofxMotion2D::getMotionTransform() {
+MotionTransform2D* ofxMotion2D::getMotionTransform() const {
 	return motionTransform.get();
 }
 
-MotionColor* ofxMotion2D::getMotionColor() {
+MotionColor* ofxMotion2D::getMotionColor() const {
 	return motionColor.get();
 }
 
-string ofxMotion2D::getText() {
+const std::string& ofxMotion2D::getText() const {
 	return strText;
 }
 
-vector <glm::vec2> ofxMotion2D::getPointsInterpolated() {
+const std::vector<glm::vec2>& ofxMotion2D::getPointsInterpolated() const {
 	return pointsInterpolated;
 }
 
-void ofxMotion2D::setStateMotionTransform(MotionTransform2D::MotionState state) {
+void ofxMotion2D::setStateMotionTransform(MotionBase::MotionState state) {
 	motionTransform->setState(state);
 }
 
@@ -243,8 +249,8 @@ void ofxMotion2D::setPos(glm::vec2 pos) {
 	motionTransform->setPos(pos);
 }
 
-void ofxMotion2D::setMirrorMode(bool vertical, bool horizon) {
-	image->mirror(vertical, horizon);
+void ofxMotion2D::setMirrorMode(bool vertical, bool horizontal) {
+	image->mirror(vertical, horizontal);
 }
 
 void ofxMotion2D::setAnchorMode(AnchorMode anchor) {
@@ -264,25 +270,18 @@ void ofxMotion2D::setDrawSubsection(float sx, float sy, float sw, float sh) {
 	motionTransform->setWidthHeight(sw, sh);
 }
 
-bool ofxMotion2D::insideRect(int x, int y) {
+bool ofxMotion2D::insideRect(int x, int y) const {
 	return polyline.inside(x, y);
 }
 
-bool ofxMotion2D::insideCircle(int x, int y) {
+bool ofxMotion2D::insideCircle(int x, int y) const {
 	if (!bStateInside) {
 		return false;
 	}
 	float width = motionTransform->getWidth();
 	float height = motionTransform->getHeight();
 	float radius = width * 0.25 + height * 0.25;
-	if (radius > ofDist(motionTransform->getPos().x, motionTransform->getPos().y, x, y)) {
-		return true;
-	}
-	return false;
-}
-
-bool ofxMotion2D::collision(glm::vec2 pos) {
-	return polyline.inside(pos.x, pos.y);;
+	return radius > ofDist(motionTransform->getPos().x, motionTransform->getPos().y, x, y);
 }
 
 void ofxMotion2D::setStateInside(bool b) {
@@ -294,28 +293,28 @@ void ofxMotion2D::setStateDisplay(bool b) {
 }
 
 void ofxMotion2D::updateInterpolatedPoints() {
+	// Corners of the object rotated by the current angle around its position
+	glm::vec2 center = getPos();
+	float radianRotate = glm::radians(motionTransform->getDegrees());
 	polyline.clear();
 	for (int i = 0; i < POINT_MAX_SIZE; i++) {
-		PointLocation pointLocation = PointLocation(i);
-		glm::vec2 tmpPos;
-		float radianInit = atan2(getPoint(pointLocation).y - getPos().y, getPoint(pointLocation).x - getPos().x);
-		float radianRotate = glm::radians(motionTransform->getDegrees()) + radianInit;
-		float radius = distance(getPos(), getPoint(pointLocation));
-		tmpPos.x = cos(radianRotate) * radius;
-		tmpPos.y = sin(radianRotate) * radius;
-		pointsRotated[i] = tmpPos + getPos();
-		polyline.addVertex(pointsRotated[i].x, pointsRotated[i].y);
-		pointsInterpolated[i] = pointsRotated[i];
+		glm::vec2 offset = getPoint(PointLocation(i)) - center;
+		float radian = atan2(offset.y, offset.x) + radianRotate;
+		float radius = glm::length(offset);
+		glm::vec2 rotated = center + glm::vec2(cos(radian), sin(radian)) * radius;
+		polyline.addVertex(rotated.x, rotated.y);
+		pointsInterpolated[i] = rotated;
 	}
 	polyline.close();
 
-	for (int i = 4; i < pointsInterpolated.size(); i++) {
+	// Additional points evenly spaced along the outline
+	for (size_t i = POINT_MAX_SIZE; i < pointsInterpolated.size(); i++) {
 		float percent = float(i) / (pointsInterpolated.size() - 1);
 		pointsInterpolated[i] = polyline.getPointAtPercent(percent);
 	}
 }
 
-void ofxMotion2D::setText(string text) {
+void ofxMotion2D::setText(const std::string& text) {
 	strText = text;
 }
 

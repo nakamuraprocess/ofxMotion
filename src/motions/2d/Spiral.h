@@ -6,14 +6,14 @@ namespace OFX_MOTION_2D {
 	// radian : starting angle, turns : number of turns (negative turns counterclockwise)
 	class Spiral : public MotionTransform2D {
 	private:
-		glm::vec2 center;
+		glm::vec2 center = glm::vec2(0, 0);
 		float radianStart = 0.0f;
 		float turns = 1.0f;
-		glm::vec2 radiusStart;
-		glm::vec2 radiusEnd;
+		glm::vec2 radiusStart = glm::vec2(0, 0);
+		glm::vec2 radiusEnd = glm::vec2(0, 0);
 
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -28,11 +28,11 @@ namespace OFX_MOTION_2D {
 		}
 
 		// The current position is used as the center
-		void startSpiral(float radian, float turns, glm::vec2 radiusStart, glm::vec2 radiusEnd, float duration, float delay, ofxeasing::function easing) {
+		void startSpiral(float radian, float turns, glm::vec2 radiusStart, glm::vec2 radiusEnd, float duration, float delay, ofxeasing::function easing) override {
 			startSpiral(pos, radian, turns, radiusStart, radiusEnd, duration, delay, easing);
 		}
 
-		void startSpiral(glm::vec2 center, float radian, float turns, glm::vec2 radiusStart, glm::vec2 radiusEnd, float duration, float delay, ofxeasing::function easing) {
+		void startSpiral(glm::vec2 center, float radian, float turns, glm::vec2 radiusStart, glm::vec2 radiusEnd, float duration, float delay, ofxeasing::function easing) override {
 			this->center = center;
 			radianStart = radian;
 			this->turns = turns;

@@ -68,7 +68,7 @@
     <ClInclude Include="..\src\motions\2d\MoveCurve.h">
       <Filter>addons\ofxMotion\src\motions\2d</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\motions\2d\MoveLiner.h">
+    <ClInclude Include="..\src\motions\2d\MoveLinear.h">
       <Filter>addons\ofxMotion\src\motions\2d</Filter>
     </ClInclude>
     <ClInclude Include="..\src\motions\2d\Parallel.h">
@@ -113,7 +113,7 @@
     <ClInclude Include="..\src\motions\3d\DefaultTransform.h">
       <Filter>addons\ofxMotion\src\motions\3d</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\motions\3d\MoveLiner.h">
+    <ClInclude Include="..\src\motions\3d\MoveLinear.h">
       <Filter>addons\ofxMotion\src\motions\3d</Filter>
     </ClInclude>
     <ClInclude Include="..\src\motions\base\MotionBase.h">

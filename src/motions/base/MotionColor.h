@@ -34,7 +34,7 @@ public:
 		return parameter.state;
 	}
 
-	MotionParameter getParameter() {
+	const MotionParameter& getParameter() const {
 		return parameter;
 	}
 
@@ -42,11 +42,11 @@ public:
 		this->color = color;
 	}
 
-	void setcolorStart(ofColor color) {
+	void setColorStart(ofColor color) {
 		colorStart = color;
 	}
 
-	void setcolorEnd(ofColor color) {
+	void setColorEnd(ofColor color) {
 		colorEnd = color;
 	}
 
@@ -68,8 +68,8 @@ public:
 	virtual void startColorGradation(ofColor colorStart, ofColor colorEnd, float duration, ofxeasing::function easing) {}
 
 	// FadeInFadeOut
-	virtual void startFadeInFadeOut(int startAlpha, int targetAlpha, float durationFadeIn, float durationChroma, float durationfadeOut, ofxeasing::function easing) {}
-	virtual void startFadeOutForce(int alphaEnd, float durationfadeOut, ofxeasing::function easing) {}
+	virtual void startFadeInFadeOut(int alphaStart, int alphaEnd, float durationFadeIn, float durationHold, float durationFadeOut, ofxeasing::function easing) {}
+	virtual void startFadeOutForce(int alphaEnd, float durationFadeOut, ofxeasing::function easing) {}
 
 
 protected:

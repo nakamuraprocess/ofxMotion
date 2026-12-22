@@ -4,7 +4,7 @@
 namespace OFX_MOTION_2D {
 	class Bounce : public MotionTransform2D {
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -23,7 +23,7 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startBounce() {
+		void startBounce() override {
 			parameter.durationTime = 0.6;
 			parameter.startTime = currentTime;
 			parameter.state = RUNNING;

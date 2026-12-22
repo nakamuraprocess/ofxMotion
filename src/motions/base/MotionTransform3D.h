@@ -7,7 +7,7 @@ class MotionTransform3D : public MotionBase {
 public:
 	// "now" is the current time of the app clock passed to update().
 	// It lets start*() be called right after setup() without calling update() first.
-	virtual void setup(float now, glm::vec3 pos, glm::vec3 posInitial, glm::vec3 scale, float width, float height, float widthInitial, float heightInitial, float degrees) {
+	virtual void setup(float now, glm::vec3 pos, glm::vec3 posInitial, glm::vec3 scale, float width, float height, float widthInitial, float heightInitial) {
 		this->currentTime = now;
 		this->pos = pos;
 		this->posInitial = posInitial;
@@ -16,25 +16,23 @@ public:
 		this->height = heightInitial * scale.y;
 		this->widthInitial = widthInitial;
 		this->heightInitial = heightInitial;
-		this->degrees = degreesStart = degrees;
-		if (degrees != 0.0f) this->bRotate = true;
 	}
 
 	virtual void update(const float currentTime) {}
 
-	glm::vec3 getPos() {
+	glm::vec3 getPos() const {
 		return pos;
 	}
 
-	glm::vec3 getPosInitial() {
+	glm::vec3 getPosInitial() const {
 		return posInitial;
 	}
 
-	glm::vec3 getPosStart() {
+	glm::vec3 getPosStart() const {
 		return posStart;
 	}
 
-	glm::vec3 getPosEnd() {
+	glm::vec3 getPosEnd() const {
 		return posEnd;
 	}
 
@@ -58,23 +56,11 @@ public:
 		return scale;
 	}
 
-	bool isRotate() const {
-		return bRotate;
-	}
-
-	float getDegrees() const {
-		return degrees;
-	}
-
-	float getAnchorPosForRotation() const {
-		return anchorPosForRotation;
-	}
-
 	MotionState getState() const {
 		return parameter.state;
 	}
 
-	MotionParameter getParameter() {
+	const MotionParameter& getParameter() const {
 		return parameter;
 	}
 
@@ -103,36 +89,26 @@ public:
 		height = h;
 	}
 
-	void setPosInitial() {
+	// Moves back to the initial position
+	void resetPos() {
 		pos = posInitial;
 	}
 
-	// MoveLiner
-	virtual void startMoveLiner(glm::vec3 distance, float duration, float delay, ofxeasing::function easing) {}
-	virtual void startMoveLiner(glm::vec3 posStart, glm::vec3 posEnd, float duration, float delay, ofxeasing::function easing) {}
-
-
+	// MoveLinear
+	virtual void startMoveLinear(glm::vec3 distance, float duration, float delay, ofxeasing::function easing) {}
+	virtual void startMoveLinear(glm::vec3 posStart, glm::vec3 posEnd, float duration, float delay, ofxeasing::function easing) {}
 
 protected:
 	// translate parameter
-	glm::vec3 pos;
-	glm::vec3 posInitial;
-	glm::vec3 posStart;
-	glm::vec3 posEnd;
+	glm::vec3 pos = glm::vec3(0, 0, 0);
+	glm::vec3 posInitial = glm::vec3(0, 0, 0);
+	glm::vec3 posStart = glm::vec3(0, 0, 0);
+	glm::vec3 posEnd = glm::vec3(0, 0, 0);
 
 	// scale parameter
-	float width;
-	float height;
-	float widthInitial;
-	float heightInitial;
-	glm::vec3 scale;
-	glm::vec3 scaleStart;
-	glm::vec3 scaleEnd;
-
-	// rotate parameter
-	bool bRotate = false;
-	float degrees;
-	float degreesStart;
-	float degreesEnd;
-	float anchorPosForRotation;
+	float width = 0.0f;
+	float height = 0.0f;
+	float widthInitial = 0.0f;
+	float heightInitial = 0.0f;
+	glm::vec3 scale = glm::vec3(1, 1, 1);
 };

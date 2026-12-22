@@ -4,15 +4,15 @@
 namespace OFX_MOTION_2D {
 	class SineWaveNoise : public MotionTransform2D {
 	private:
-		float timeRecently;
-		glm::vec2 radiusStart;
-		glm::vec2 radiusEnd;
-		float velocity;
-		glm::vec2 posOffset;
-		glm::vec2 posNoiseCursor;
+		float timeRecently = 0.0f;
+		glm::vec2 radiusStart = glm::vec2(0, 0);
+		glm::vec2 radiusEnd = glm::vec2(0, 0);
+		float velocity = 0.0f;
+		glm::vec2 posOffset = glm::vec2(0, 0);
+		glm::vec2 posNoiseCursor = glm::vec2(0, 0);
 
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -34,11 +34,11 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startSineWaveNoise(glm::vec2 radius, float velocity, glm::vec2 posOffset, float duration, float delay, ofxeasing::function easing) {
+		void startSineWaveNoise(glm::vec2 radius, float velocity, glm::vec2 posOffset, float duration, float delay, ofxeasing::function easing) override {
 			startSineWaveNoise(radius, radius, velocity, posOffset, duration, delay, easing);
 		}
 
-		void startSineWaveNoise(glm::vec2 radiusStart, glm::vec2 radiusEnd, float velocity, glm::vec2 posOffset, float duration, float delay, ofxeasing::function easing) {
+		void startSineWaveNoise(glm::vec2 radiusStart, glm::vec2 radiusEnd, float velocity, glm::vec2 posOffset, float duration, float delay, ofxeasing::function easing) override {
 			timeRecently = currentTime;
 			posNoiseCursor = pos;
 			this->radiusStart = radiusStart;

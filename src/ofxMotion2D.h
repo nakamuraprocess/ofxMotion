@@ -10,7 +10,7 @@
 #include "2d/DefaultTransform.h"
 #include "2d/Bounce.h"
 #include "2d/MoveCircle.h"
-#include "2d/MoveLiner.h"
+#include "2d/MoveLinear.h"
 #include "2d/MoveCurve.h"
 #include "2d/MoveRadial.h"
 #include "2d/SineWaveNoise.h"
@@ -27,21 +27,21 @@
 #include "2d/Skew.h"
 #include "2d/Flip.h"
 
-static class ofxMotion2DBackground {
+class ofxMotion2DBackground {
 public:
 	static void grid(float width, float height, float margin) {
 		ofPushStyle();
 		ofSetLineWidth(2);
 		ofSetColor(150);
 		for (int i = 1; i < (1000 / margin); i++) {
-			ofLine(0, (height * 0.5) - i * margin, width, (height * 0.5) - i * margin);
-			ofLine(0, (height * 0.5) + i * margin, width, (height * 0.5) + i * margin);
-			ofLine((width * 0.5) + i * margin, 0, (width * 0.5) + i * margin, height);
-			ofLine((width * 0.5) - i * margin, 0, (width * 0.5) - i * margin, height);
+			ofDrawLine(0, (height * 0.5) - i * margin, width, (height * 0.5) - i * margin);
+			ofDrawLine(0, (height * 0.5) + i * margin, width, (height * 0.5) + i * margin);
+			ofDrawLine((width * 0.5) + i * margin, 0, (width * 0.5) + i * margin, height);
+			ofDrawLine((width * 0.5) - i * margin, 0, (width * 0.5) - i * margin, height);
 		}
 		ofSetColor(0);
-		ofLine(width * 0.5, 0, width * 0.5, height);
-		ofLine(0, height * 0.5, width, height * 0.5);
+		ofDrawLine(width * 0.5, 0, width * 0.5, height);
+		ofDrawLine(0, height * 0.5, width, height * 0.5);
 		ofPopStyle();
 	}
 
@@ -95,57 +95,72 @@ public:
 	void setup(float now, DrawMode drawMode, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize = 0, bool bStateDisplay = false);
 	void setup(float now, DrawMode drawMode, ofImage* image, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, AnchorMode anchor, int pointsInterpolatedMaxSize = 0, bool bStateDisplay = false);
 	void setup(float now, DrawMode drawMode, ofTexture* texture, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, AnchorMode anchor, int pointsInterpolatedMaxSize = 0, bool bStateDisplay = false);
-	void setup(float now, DrawMode drawMode, ofTrueTypeFont* ttf, string strText, glm::vec2 pos, glm::vec2 scale, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize = 0, bool bStateDisplay = false);
+	void setup(float now, DrawMode drawMode, ofTrueTypeFont* ttf, const std::string& strText, glm::vec2 pos, glm::vec2 scale, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize = 0, bool bStateDisplay = false);
 	void setup(float now, glm::vec2 pos, glm::vec2 scale, float width, float height);
 	void update(const float currentTime);
 	void draw();
 
-	glm::vec2 getPos();
-	glm::vec2 getPoint(PointLocation point);
-	MotionTransform2D::MotionState getStateMotionTransform();
-	MotionColor::MotionState getStateMotionColor();
-	MotionTransform2D* getMotionTransform();
-	MotionColor* getMotionColor();
-	string getText();
-	vector <glm::vec2> getPointsInterpolated();
-	
-	void setStateMotionTransform(MotionTransform2D::MotionState state);
+	// Alive states, updated in update(). Use them to remove finished instances from a container.
+	// A motion is alive until it becomes DONE (IDLING and RUNNING are alive),
+	// and it becomes alive again when it is started again.
+	//   isAlive()                : false when both the transform motion and the color motion are DONE
+	//   isAliveMotionTransform() : false when the transform motion is DONE
+	//   isAliveMotionColor()     : false when the color motion is DONE
+	// Note: a motion that is never started (e.g. DefaultColor) stays IDLING and never becomes DONE,
+	// so isAlive() stays true. In that case use the alive state of the motion you started.
+	bool isAlive() const;
+	bool isAliveMotionTransform() const;
+	bool isAliveMotionColor() const;
+
+	glm::vec2 getPos() const;
+	glm::vec2 getPoint(PointLocation point) const;
+	MotionBase::MotionState getStateMotionTransform() const;
+	MotionBase::MotionState getStateMotionColor() const;
+	MotionTransform2D* getMotionTransform() const;
+	MotionColor* getMotionColor() const;
+	const std::string& getText() const;
+	const std::vector<glm::vec2>& getPointsInterpolated() const;
+
+	void setStateMotionTransform(MotionBase::MotionState state);
 	void setPos(glm::vec2 pos);
-	void setMirrorMode(bool vertical, bool horizon);
+	void setMirrorMode(bool vertical, bool horizontal);
 	void setAnchorMode(AnchorMode anchor);
 	void setImage(ofImage* image);
 	void setDrawSubsection(float sx, float sy, float sw, float sh);
-	bool insideRect(int x, int y);
-	bool insideCircle(int x, int y);
-	bool collision(glm::vec2 pos);
+	bool insideRect(int x, int y) const;
+	bool insideCircle(int x, int y) const;
 	void setStateInside(bool b);
 	void setStateDisplay(bool b);
-	void setText(string text);
+	void setText(const std::string& text);
 	void setPointsInterpolatedSize(int size);
 
 private:
 	std::unique_ptr<MotionTransform2D> motionTransform;
 	std::unique_ptr<MotionColor> motionColor;
 	bool bStateDisplay = false;
+	bool bStateAliveTransform = true;
+	bool bStateAliveColor = true;
 	bool bStateInside = true;
-	DrawMode drawMode;
-	glm::vec2 pointsRotated[POINT_MAX_SIZE];
-	vector <glm::vec2> pointsInterpolated;
+	DrawMode drawMode = NONE;
+	AnchorMode anchor = ANCHOR_CENTER;
+	std::vector<glm::vec2> pointsInterpolated;
 	ofPolyline polyline;
-	AnchorMode anchor;
 	ofImage* image = nullptr;
 	ofTexture* texture = nullptr;
 	ofTrueTypeFont* ttf = nullptr;
-	string strText = "";
+	std::string strText;
 	ofFbo* fbo = nullptr;
+
+	void setupCommon(float now, DrawMode drawMode, glm::vec2 pos, glm::vec2 scale, float width, float height, float degrees, ofColor color, AnchorMode anchor, int pointsInterpolatedMaxSize, bool bStateDisplay);
+	void updateStateAlive();
 	glm::vec2 getAnchorPos(float width, float height) const;
 	void updateInterpolatedPoints();
 
 	struct DrawSubsection {
-		bool bState;
-		float x;
-		float y;
-		float width;
-		float height;
-	}drawSubsection;
+		bool bState = false;
+		float x = 0.0f;
+		float y = 0.0f;
+		float width = 0.0f;
+		float height = 0.0f;
+	} drawSubsection;
 };

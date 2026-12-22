@@ -4,7 +4,7 @@
 namespace OFX_MOTION_2D {
 	class Scale : public MotionTransform2D {
 	public:
-		void update(const float currentTime) {
+		void update(const float currentTime) override {
 			this->currentTime = currentTime;
 			if (parameter.state == RUNNING) {
 				float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -19,7 +19,7 @@ namespace OFX_MOTION_2D {
 			}
 		}
 
-		void startScale(glm::vec2 scaleEnd, float duration, float delay, ofxeasing::function easing) {
+		void startScale(glm::vec2 scaleEnd, float duration, float delay, ofxeasing::function easing) override {
 			scaleStart = scale;
 			this->scaleEnd = scale + scaleEnd;
 			parameter.durationTime = duration;
@@ -28,7 +28,7 @@ namespace OFX_MOTION_2D {
 			parameter.state = RUNNING;
 		}
 
-		void startScale(glm::vec2 scaleStart, glm::vec2 scaleEnd, float duration, float delay, ofxeasing::function easing) {
+		void startScale(glm::vec2 scaleStart, glm::vec2 scaleEnd, float duration, float delay, ofxeasing::function easing) override {
 			this->scaleStart = scaleStart;
 			this->scaleEnd = scaleEnd;
 			parameter.durationTime = duration;

@@ -92,7 +92,7 @@ public:
 		return parameter.state;
 	}
 
-	MotionParameter getParameter() {
+	const MotionParameter& getParameter() const {
 		return parameter;
 	}
 
@@ -121,7 +121,8 @@ public:
 		height = h;
 	}
 
-	void setPosInitial() {
+	// Moves back to the initial position
+	void resetPos() {
 		pos = posInitial;
 	}
 
@@ -133,9 +134,9 @@ public:
 	virtual void startMoveCircle(float radian, glm::vec2 radius, float duration, float delay, ofxeasing::function easing) {}
 	virtual void startMoveCircle(glm::vec2 pos, float radian, glm::vec2 radius, float duration, float delay, ofxeasing::function easing) {}
 
-	// MoveLiner
-	virtual void startMoveLiner(glm::vec2 distance, float duration, float delay, ofxeasing::function easing) {}
-	virtual void startMoveLiner(glm::vec2 posStart, glm::vec2 posEnd, float duration, float delay, ofxeasing::function easing) {}
+	// MoveLinear
+	virtual void startMoveLinear(glm::vec2 distance, float duration, float delay, ofxeasing::function easing) {}
+	virtual void startMoveLinear(glm::vec2 posStart, glm::vec2 posEnd, float duration, float delay, ofxeasing::function easing) {}
 
 	// MoveRadial
 	virtual void startMoveRadial(float radian, glm::vec2 radiusEnd, float duration, float delay, ofxeasing::function easing) {}
@@ -190,25 +191,25 @@ public:
 
 protected:
 	// translate parameter
-	glm::vec2 pos;
-	glm::vec2 posInitial;
-	glm::vec2 posStart;
-	glm::vec2 posEnd;
+	glm::vec2 pos = glm::vec2(0, 0);
+	glm::vec2 posInitial = glm::vec2(0, 0);
+	glm::vec2 posStart = glm::vec2(0, 0);
+	glm::vec2 posEnd = glm::vec2(0, 0);
 
 	// scale parameter
-	float width;
-	float height;
-	float widthInitial;
-	float heightInitial;
-	glm::vec2 scale;
-	glm::vec2 scaleStart;
-	glm::vec2 scaleEnd;
+	float width = 0.0f;
+	float height = 0.0f;
+	float widthInitial = 0.0f;
+	float heightInitial = 0.0f;
+	glm::vec2 scale = glm::vec2(1, 1);
+	glm::vec2 scaleStart = glm::vec2(1, 1);
+	glm::vec2 scaleEnd = glm::vec2(1, 1);
 
 	// rotate parameter
 	bool bRotate = false;
-	float degrees;
-	float degreesStart;
-	float degreesEnd;
+	float degrees = 0.0f;
+	float degreesStart = 0.0f;
+	float degreesEnd = 0.0f;
 	float anchorPosForRotation = 0.0f;
 
 	// skew / flip parameter

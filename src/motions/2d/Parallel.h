@@ -15,11 +15,11 @@ namespace OFX_MOTION_2D {
 	//
 	// Usage:
 	//   auto parallel = std::make_unique<OFX_MOTION_2D::Parallel>();
-	//   auto* liner  = parallel->add(std::make_unique<OFX_MOTION_2D::MoveLiner>());
+	//   auto* liner  = parallel->add(std::make_unique<OFX_MOTION_2D::MoveLinear>());
 	//   auto* circle = parallel->add(std::make_unique<OFX_MOTION_2D::MoveCircle>());
 	//   motion.setMotionTransform(std::move(parallel));
 	//   motion.setup(now, ...);
-	//   liner->startMoveLiner(...);
+	//   liner->startMoveLinear(...);
 	//   circle->startMoveCircle(...);
 	class Parallel : public MotionTransform2D {
 	public:
@@ -113,8 +113,8 @@ namespace OFX_MOTION_2D {
 
 		std::vector<std::unique_ptr<MotionTransform2D>> children;
 		bool bDoneSetup = false;
-		glm::vec2 posSetup;
-		glm::vec2 scaleSetup;
+		glm::vec2 posSetup = glm::vec2(0, 0);
+		glm::vec2 scaleSetup = glm::vec2(1, 1);
 		float degreesSetup = 0.0f;
 		glm::vec2 skewSetup = glm::vec2(0, 0);
 		glm::vec2 flipSetup = glm::vec2(1, 1);

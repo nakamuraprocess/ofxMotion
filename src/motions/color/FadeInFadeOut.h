@@ -4,11 +4,11 @@
 class FadeInFadeOut : public MotionColor {
 private:
 	float durationFadeIn = 0.0f;
-	float durationChroma = 0.0f;
-	float durationfadeOut = 0.0f;
+	float durationHold = 0.0f;
+	float durationFadeOut = 0.0f;
 
 public:
-	void update(const float currentTime) {
+	void update(const float currentTime) override {
 		this->currentTime = currentTime;
 		if (parameter.state == RUNNING) {
 			float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -20,36 +20,39 @@ public:
 			if (time < durationFadeIn) {
 				a = ofxeasing::map_clamp(time, 0.0, durationFadeIn, colorStart.a, colorEnd.a, parameter.easing);
 			}
-			else if (time < durationFadeIn + durationChroma) {
+			else if (time < durationFadeIn + durationHold) {
 				a = colorEnd.a;
 			}
-			else if (time < durationFadeIn + durationChroma + durationfadeOut) {
-				a = ofxeasing::map_clamp(time, durationFadeIn + durationChroma, durationFadeIn + durationChroma + durationfadeOut, colorEnd.a, colorStart.a, parameter.easing);
+			else if (time < durationFadeIn + durationHold + durationFadeOut) {
+				a = ofxeasing::map_clamp(time, durationFadeIn + durationHold, durationFadeIn + durationHold + durationFadeOut, colorEnd.a, colorStart.a, parameter.easing);
 			}
 			
 			color.set(color.r, color.g, color.b, a);
 		}
 	}
 
-	void startFadeInFadeOut(int alphaStart, int alphaEnd, float durationFadeIn, float durationChroma, float durationfadeOut, ofxeasing::function easing) {
-		parameter.durationTime = durationFadeIn + durationChroma + durationfadeOut;
+	void startFadeInFadeOut(int alphaStart, int alphaEnd, float durationFadeIn, float durationHold, float durationFadeOut, ofxeasing::function easing) override {
+		parameter.durationTime = durationFadeIn + durationHold + durationFadeOut;
 		parameter.startTime = currentTime;
 		parameter.easing = easing;
 		parameter.state = RUNNING;
 		colorStart.a = alphaStart;
 		colorEnd.a = alphaEnd;
 		this->durationFadeIn = durationFadeIn;
-		this->durationChroma = durationChroma;
-		this->durationfadeOut = durationfadeOut;
+		this->durationHold = durationHold;
+		this->durationFadeOut = durationFadeOut;
 	}
 
-	void startFadeOutForce(int alphaEnd, float durationfadeOut, ofxeasing::function easing) {
-		parameter.durationTime = durationfadeOut;
+	void startFadeOutForce(int alphaEnd, float durationFadeOut, ofxeasing::function easing) override {
+		parameter.durationTime = durationFadeOut;
 		parameter.startTime = currentTime;
 		parameter.easing = easing;
 		parameter.state = RUNNING;
 		colorStart.a = color.a;
 		colorEnd.a = alphaEnd;
-		this->durationFadeIn = durationfadeOut;
+		// Fade from the current alpha to alphaEnd, using the fade-in part of update()
+		this->durationFadeIn = durationFadeOut;
+		durationHold = 0.0f;
+		this->durationFadeOut = 0.0f;
 	}
 };

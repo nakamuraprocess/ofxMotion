@@ -14,8 +14,8 @@ public:
 	};
 
 	struct MotionParameter {
-		float startTime;
-		float durationTime;
+		float startTime = 0.0f;
+		float durationTime = 0.0f;
 		MotionState state = IDLING;
 		ofxeasing::function easing;
 	};

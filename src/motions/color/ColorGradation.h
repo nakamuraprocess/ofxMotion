@@ -3,7 +3,7 @@
 
 class ColorGradation : public MotionColor {
 public:
-	void update(const float currentTime) {
+	void update(const float currentTime) override {
 		this->currentTime = currentTime;
 		if (parameter.state == RUNNING) {
 			float time = timer(parameter.durationTime, currentTime, parameter.startTime, [&]() {
@@ -18,7 +18,7 @@ public:
 		}
 	}
 
-	void startColorGradation(ofColor colorEnd, float duration, ofxeasing::function easing) {
+	void startColorGradation(ofColor colorEnd, float duration, ofxeasing::function easing) override {
 		this->colorEnd = colorEnd;
 		colorStart = color;
 		parameter.durationTime = duration;
@@ -28,7 +28,7 @@ public:
 	}
 
 
-	void startColorGradation(ofColor colorStart, ofColor colorEnd, float duration, ofxeasing::function easing) {
+	void startColorGradation(ofColor colorStart, ofColor colorEnd, float duration, ofxeasing::function easing) override {
 		this->colorStart = colorStart;
 		this->colorEnd = colorEnd;
 		parameter.durationTime = duration;
