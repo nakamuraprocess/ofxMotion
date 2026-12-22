@@ -31,8 +31,6 @@ public:
 	// Note: a motion that is never started (e.g. DefaultColor) stays IDLING and never becomes DONE,
 	// so isAlive() stays true. In that case use the alive state of the motion you started.
 	bool isAlive() const;
-	bool isAliveMotionTransform() const;
-	bool isAliveMotionColor() const;
 
 	glm::vec3 getPos() const;
 	MotionBase::MotionState getStateMotionTransform() const;
@@ -46,6 +44,7 @@ public:
 private:
 	std::unique_ptr<MotionTransform3D> motionTransform;
 	std::unique_ptr<MotionColor> motionColor;
-	bool bStateAliveTransform = true;
-	bool bStateAliveColor = true;
+	bool bStateAlive = true;
+
+	void updateStateAlive();
 };

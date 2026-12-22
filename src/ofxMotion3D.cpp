@@ -17,8 +17,7 @@ void ofxMotion3D::setMotionColor(std::unique_ptr<MotionColor> ptr) {
 }
 
 void ofxMotion3D::setup(float now, glm::vec3 pos, glm::vec3 scale, float width, float height) {
-	bStateAliveTransform = true;
-	bStateAliveColor = true;
+	bStateAlive = true;
 	motionTransform->setup(now, pos, pos, scale, width, height, width, height);
 	motionColor->setup(now, ofColor(0, 0), ofColor(0, 0));
 }
@@ -26,20 +25,19 @@ void ofxMotion3D::setup(float now, glm::vec3 pos, glm::vec3 scale, float width, 
 void ofxMotion3D::update(const float currentTime) {
 	motionTransform->update(currentTime);
 	motionColor->update(currentTime);
-	bStateAliveTransform = motionTransform->getState() != MotionBase::DONE;
-	bStateAliveColor = motionColor->getState() != MotionBase::DONE;
+	updateStateAlive();
+}
+
+void ofxMotion3D::updateStateAlive() {
+	if (motionTransform->getState() == MotionBase::DONE && (motionColor->getState() == MotionBase::DONE || motionColor == nullptr)) {
+		bStateAlive = false;
+	} else if (motionColor->getState() == MotionBase::DONE && (motionTransform->getState() == MotionBase::DONE || motionTransform == nullptr)) {
+		bStateAlive = false;
+	}
 }
 
 bool ofxMotion3D::isAlive() const {
-	return bStateAliveTransform || bStateAliveColor;
-}
-
-bool ofxMotion3D::isAliveMotionTransform() const {
-	return bStateAliveTransform;
-}
-
-bool ofxMotion3D::isAliveMotionColor() const {
-	return bStateAliveColor;
+	return bStateAlive;
 }
 
 glm::vec3 ofxMotion3D::getPos() const {

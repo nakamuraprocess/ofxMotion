@@ -109,8 +109,6 @@ public:
 	// Note: a motion that is never started (e.g. DefaultColor) stays IDLING and never becomes DONE,
 	// so isAlive() stays true. In that case use the alive state of the motion you started.
 	bool isAlive() const;
-	bool isAliveMotionTransform() const;
-	bool isAliveMotionColor() const;
 
 	glm::vec2 getPos() const;
 	glm::vec2 getPoint(PointLocation point) const;
@@ -138,8 +136,7 @@ private:
 	std::unique_ptr<MotionTransform2D> motionTransform;
 	std::unique_ptr<MotionColor> motionColor;
 	bool bStateDisplay = false;
-	bool bStateAliveTransform = true;
-	bool bStateAliveColor = true;
+	bool bStateAlive = true;
 	bool bStateInside = true;
 	DrawMode drawMode = NONE;
 	AnchorMode anchor = ANCHOR_CENTER;

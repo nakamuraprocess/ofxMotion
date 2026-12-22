@@ -20,8 +20,7 @@ void ofxMotion2D::setupCommon(float now, DrawMode drawMode, glm::vec2 pos, glm::
 	this->drawMode = drawMode;
 	this->anchor = anchor;
 	this->bStateDisplay = bStateDisplay;
-	bStateAliveTransform = true;
-	bStateAliveColor = true;
+	bStateAlive = true;
 	setPointsInterpolatedSize(pointsInterpolatedMaxSize);
 	motionTransform->setup(now, pos, pos, scale, width, height, width, height, degrees);
 	motionColor->setup(now, color, color);
@@ -60,20 +59,15 @@ void ofxMotion2D::update(const float currentTime) {
 }
 
 void ofxMotion2D::updateStateAlive() {
-	bStateAliveTransform = motionTransform->getState() != MotionBase::DONE;
-	bStateAliveColor = motionColor->getState() != MotionBase::DONE;
+	if (motionTransform->getState() == MotionBase::DONE && (motionColor->getState() == MotionBase::DONE || motionColor == nullptr)) {
+		bStateAlive = false;
+	} else if (motionColor->getState() == MotionBase::DONE && (motionTransform->getState() == MotionBase::DONE || motionTransform == nullptr)) {
+		bStateAlive = false;
+	}
 }
 
 bool ofxMotion2D::isAlive() const {
-	return bStateAliveTransform || bStateAliveColor;
-}
-
-bool ofxMotion2D::isAliveMotionTransform() const {
-	return bStateAliveTransform;
-}
-
-bool ofxMotion2D::isAliveMotionColor() const {
-	return bStateAliveColor;
+	return bStateAlive;
 }
 
 void ofxMotion2D::draw() {
