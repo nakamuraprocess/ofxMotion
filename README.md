@@ -72,11 +72,11 @@ void ofApp::draw() {
 ### Removing finished motions
 
 `isAlive()` returns `false` when both the transform motion and the color motion are `DONE`.
-`isAliveMotionTransform()` and `isAliveMotionColor()` return the alive state of each motion.
-They are updated in `update()`, so finished instances can be removed from a container at any time.
+It is updated in `update()`, so finished instances can be removed from a container at any time.
+Once it becomes `false`, it stays `false` even if a motion is started again (until `setup()` is called again).
 
-A motion that is never started (such as `DefaultColor`) never becomes `DONE`, so `isAlive()` stays `true`.
-In that case, use the alive state of the motion you started, such as `isAliveMotionTransform()`.
+`DefaultTransform` and `DefaultColor` are `DONE` from the start, so they do not keep an instance alive.
+For example, a motion with `MoveLinear` and `DefaultColor` becomes not alive when `MoveLinear` finishes.
 
 ```cpp
 std::vector<std::unique_ptr<ofxMotion2D>> motions;

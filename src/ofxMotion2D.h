@@ -100,14 +100,10 @@ public:
 	void update(const float currentTime);
 	void draw();
 
-	// Alive states, updated in update(). Use them to remove finished instances from a container.
-	// A motion is alive until it becomes DONE (IDLING and RUNNING are alive),
-	// and it becomes alive again when it is started again.
-	//   isAlive()                : false when both the transform motion and the color motion are DONE
-	//   isAliveMotionTransform() : false when the transform motion is DONE
-	//   isAliveMotionColor()     : false when the color motion is DONE
-	// Note: a motion that is never started (e.g. DefaultColor) stays IDLING and never becomes DONE,
-	// so isAlive() stays true. In that case use the alive state of the motion you started.
+	// false when both the transform motion and the color motion are DONE. Updated in update().
+	// Use it to remove finished instances from a container.
+	// Once it becomes false, it stays false even if a motion is started again (until setup() is called again).
+	// DefaultTransform and DefaultColor are DONE from the start, so they do not keep the instance alive.
 	bool isAlive() const;
 
 	glm::vec2 getPos() const;

@@ -59,9 +59,10 @@ void ofxMotion2D::update(const float currentTime) {
 }
 
 void ofxMotion2D::updateStateAlive() {
-	if (motionTransform->getState() == MotionBase::DONE && (motionColor->getState() == MotionBase::DONE || motionColor == nullptr)) {
-		bStateAlive = false;
-	} else if (motionColor->getState() == MotionBase::DONE && (motionTransform->getState() == MotionBase::DONE || motionTransform == nullptr)) {
+	// Once false, it stays false until setup() is called again
+	bool bDoneTransform = (motionTransform == nullptr || motionTransform->getState() == MotionBase::DONE);
+	bool bDoneColor = (motionColor == nullptr || motionColor->getState() == MotionBase::DONE);
+	if (bDoneTransform && bDoneColor) {
 		bStateAlive = false;
 	}
 }
