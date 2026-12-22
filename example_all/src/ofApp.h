@@ -3,63 +3,72 @@
 #include "ofMain.h"
 #include "ofxMotion2D.h"
 
-class ofApp : public ofBaseApp{
+#include <array>
+#include <string>
+#include <vector>
 
-	public:
-		void setup();
-		void update();
-		void draw();
+// Shows a sample of every motion in a grid of 5 columns x 4 rows.
+// Each cell has the same size, and the name of the motion is drawn under it.
+class ofApp : public ofBaseApp {
 
-		void timer(float now);
+public:
+	void setup();
+	void update();
+	void draw();
 
-		void keyPressed(int key);
-		void keyReleased(int key);
-		void mouseMoved(int x, int y );
-		void mouseDragged(int x, int y, int button);
-		void mousePressed(int x, int y, int button);
-		void mouseReleased(int x, int y, int button);
-		void mouseEntered(int x, int y);
-		void mouseExited(int x, int y);
-		void windowResized(int w, int h);
-		void dragEvent(ofDragInfo dragInfo);
-		void gotMessage(ofMessage msg);
+private:
+	// Restarts all samples every timerSleepTime seconds
+	void timer(float now);
+	void startAll();
 
-		ofImage image;
-		ofTrueTypeFont font;
-		
-		ofxMotion2D motionMoveLiner[6];
-		ofxMotion2D motionMoveCurve[6];
-		ofxMotion2D motionColor;
-		ofxMotion2D motionSignedNoise[5];
-		ofxMotion2D motionRotate[5];
-		ofxMotion2D motionScale[3];
-		ofxMotion2D motionMoveRadial[10];
-		ofxMotion2D motionImage;
-		ofxMotion2D motionText[10];
+	// Grid layout
+	static const int columns = 5;
+	static const int rows = 4;
+	float cellWidth = 384.0f;
+	float cellHeight = 270.0f;
+	glm::vec2 cellCenter(int cell) const;  // center of the drawing area of the cell
+	glm::vec2 labelPos(int cell) const;
+	void drawLabels();
 
-		// Samples of the newer motions (bottom row)
-		void setupNewMotions();
-		void startNewMotions();
-		void drawNewMotionLabels();
+	// Adds a motion to the list of motions to update and draw
+	ofxMotion2D& add(ofxMotion2D& motion);
 
-		ofxMotion2D motionOscillate[2];
-		ofxMotion2D motionShake;
-		ofxMotion2D motionSpring;
-		ofxMotion2D motionProjectile;
-		ofxMotion2D motionSpiral[8];
-		ofxMotion2D motionPath;
-		ofxMotion2D motionOrbit[3];
-		ofxMotion2D motionSkew;
-		ofxMotion2D motionFlip;
-		ofxMotion2D motionParallel;
-		OFX_MOTION_2D::MoveLiner* parallelLiner = nullptr;
-		OFX_MOTION_2D::Rotate* parallelRotate = nullptr;
-		OFX_MOTION_2D::Scale* parallelScale = nullptr;
+	ofImage image;
+	ofTrueTypeFont font;
+	ofTrueTypeFont labelFont;
 
-		std::vector<ofxMotion2D*> newMotions;  // all motions in the bottom row
-		bool bToggle = false;                  // switches direction every cycle
-	
-		float now = 0.0f, delta = 0.0f, fps = 60.0f;
-		float timerLapTime = 0.0;
-		float timerSleepTime = 3.0;
+	// Cell names, in grid order (left to right, top to bottom)
+	std::vector<std::string> names;
+
+	// Samples
+	std::array<ofxMotion2D, 6> motionMoveLiner;
+	std::array<ofxMotion2D, 4> motionMoveCurve;
+	std::array<ofxMotion2D, 10> motionMoveCircle;
+	std::array<ofxMotion2D, 10> motionMoveRadial;
+	std::array<ofxMotion2D, 8> motionSpiral;
+	std::array<ofxMotion2D, 4> motionRotate;
+	ofxMotion2D motionScale;
+	std::array<ofxMotion2D, 2> motionBounce;
+	std::array<ofxMotion2D, 2> motionOscillate;
+	ofxMotion2D motionShake;
+	ofxMotion2D motionSpring;
+	ofxMotion2D motionProjectile;
+	ofxMotion2D motionPath;
+	std::array<ofxMotion2D, 3> motionOrbit;
+	std::array<ofxMotion2D, 5> motionSineWaveNoise;
+	ofxMotion2D motionSkew;
+	ofxMotion2D motionFlip;
+	ofxMotion2D motionColorGradation;
+	ofxMotion2D motionFadeInFadeOut;
+	ofxMotion2D motionParallel;
+	OFX_MOTION_2D::MoveLiner* parallelLiner = nullptr;
+	OFX_MOTION_2D::Rotate* parallelRotate = nullptr;
+	OFX_MOTION_2D::Scale* parallelScale = nullptr;
+
+	std::vector<ofxMotion2D*> motions;  // all samples
+	bool bToggle = false;               // switches direction every cycle
+
+	float now = 0.0f, delta = 0.0f, fps = 60.0f;
+	float timerLapTime = 0.0f;
+	float timerSleepTime = 3.0f;
 };
