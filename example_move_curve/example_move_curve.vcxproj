@@ -262,6 +262,14 @@
     <ClInclude Include="..\src\motions\color\ColorGradation.h" />
     <ClInclude Include="..\src\motions\color\DefaultColor.h" />
     <ClInclude Include="..\src\motions\color\FadeInFadeOut.h" />
+    <ClInclude Include="..\src\motions\color\Blink.h" />
+    <ClInclude Include="..\src\motions\color\Flash.h" />
+    <ClInclude Include="..\src\motions\color\Pulse.h" />
+    <ClInclude Include="..\src\motions\color\HueCycle.h" />
+    <ClInclude Include="..\src\motions\color\MultiGradation.h" />
+    <ClInclude Include="..\src\motions\color\Flicker.h" />
+    <ClInclude Include="..\src\motions\color\Brightness.h" />
+    <ClInclude Include="..\src\motions\color\Saturation.h" />
     <ClInclude Include="..\src\ofxMotion2D.h" />
     <ClInclude Include="..\src\ofxMotion3D.h" />
   </ItemGroup>

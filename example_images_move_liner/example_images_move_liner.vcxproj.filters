@@ -137,6 +137,30 @@
     <ClInclude Include="..\src\motions\color\FadeInFadeOut.h">
       <Filter>addons\ofxMotion\src\motions\color</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\motions\color\Blink.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\Flash.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\Pulse.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\HueCycle.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\MultiGradation.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\Flicker.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\Brightness.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\motions\color\Saturation.h">
+      <Filter>addons\ofxMotion\src\motions\color</Filter>
+    </ClInclude>
     <ClInclude Include="..\src\ofxMotion2D.h">
       <Filter>addons\ofxMotion\src</Filter>
     </ClInclude>

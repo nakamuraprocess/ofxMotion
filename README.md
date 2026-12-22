@@ -127,6 +127,18 @@ Use `bStateDisplay` (the last argument of `setup()`) to keep drawing a motion af
 | `DefaultColor` | — | No color change |
 | `ColorGradation` | `startColorGradation()` | Color gradation |
 | `FadeInFadeOut` | `startFadeInFadeOut()` / `startFadeOutForce()` | Fade in and fade out |
+| `Blink` | `startBlink()` | Switches between two colors, or hides and shows, a number of times |
+| `Flash` | `startFlash()` | Flashes a color and goes back to the original color |
+| `Pulse` | `startPulse()` | Goes back and forth between two colors |
+| `HueCycle` | `startHueCycle()` | Rotates the hue like a rainbow |
+| `MultiGradation` | `startMultiGradation()` | Changes through three or more colors in order |
+| `Flicker` | `startFlicker()` | Flickers irregularly (brightness or alpha) |
+| `Brightness` | `startBrightness()` | Changes only the brightness |
+| `Saturation` | `startSaturation()` | Changes only the saturation |
+
+`setColorSpace(MotionColor::COLOR_SPACE_HSB)` makes `ColorGradation`, `MultiGradation`, `Flash` and `Pulse` interpolate in HSB, so the middle colors stay vivid.
+
+Images, textures and FBOs use only the alpha of the color motion by default. Call `setTint(true)` on `ofxMotion2D` to tint them with the color.
 
 ## Draw modes
 

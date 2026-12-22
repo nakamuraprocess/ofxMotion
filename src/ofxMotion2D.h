@@ -6,6 +6,14 @@
 #include "color/DefaultColor.h"
 #include "color/ColorGradation.h"
 #include "color/FadeInFadeOut.h"
+#include "color/Blink.h"
+#include "color/Flash.h"
+#include "color/Pulse.h"
+#include "color/HueCycle.h"
+#include "color/MultiGradation.h"
+#include "color/Flicker.h"
+#include "color/Brightness.h"
+#include "color/Saturation.h"
 
 #include "2d/DefaultTransform.h"
 #include "2d/Bounce.h"
@@ -125,6 +133,10 @@ public:
 	bool insideCircle(int x, int y) const;
 	void setStateInside(bool b);
 	void setStateDisplay(bool b);
+	// true: images, textures and FBOs are tinted with the color of the color motion.
+	// false (default): only the alpha of the color motion is used.
+	void setTint(bool b);
+	bool isTint() const;
 	void setText(const std::string& text);
 	void setPointsInterpolatedSize(int size);
 
@@ -132,6 +144,7 @@ private:
 	std::unique_ptr<MotionTransform2D> motionTransform;
 	std::unique_ptr<MotionColor> motionColor;
 	bool bStateDisplay = false;
+	bool bTint = false;
 	bool bStateAlive = true;
 	bool bStateInside = true;
 	DrawMode drawMode = NONE;

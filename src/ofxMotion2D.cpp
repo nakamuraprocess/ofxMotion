@@ -74,7 +74,7 @@ bool ofxMotion2D::isAlive() const {
 void ofxMotion2D::draw() {
 	if (motionTransform->getState() == MotionBase::RUNNING || motionColor->getState() == MotionBase::RUNNING || bStateDisplay) {
 		ofPushStyle();
-		if (drawMode == IMAGE || drawMode == TEXTURE || drawMode == FBO) {
+		if ((drawMode == IMAGE || drawMode == TEXTURE || drawMode == FBO) && !bTint) {
 			ofSetColor(255, motionColor->getColor().a);
 		}
 		else {
@@ -285,6 +285,14 @@ void ofxMotion2D::setStateInside(bool b) {
 
 void ofxMotion2D::setStateDisplay(bool b) {
 	bStateDisplay = b;
+}
+
+void ofxMotion2D::setTint(bool b) {
+	bTint = b;
+}
+
+bool ofxMotion2D::isTint() const {
+	return bTint;
 }
 
 void ofxMotion2D::updateInterpolatedPoints() {

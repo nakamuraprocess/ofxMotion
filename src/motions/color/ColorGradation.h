@@ -1,6 +1,9 @@
 #pragma once
 #include "MotionColor.h"
 
+// Changes the color from colorStart to colorEnd.
+// setColorSpace(COLOR_SPACE_HSB) interpolates in HSB, so the middle stays vivid.
+
 class ColorGradation : public MotionColor {
 public:
 	void update(const float currentTime) override {
@@ -10,11 +13,8 @@ public:
 				parameter.state = DONE;
 				});
 
-			unsigned short r = ofxeasing::map_clamp(time, 0.0, parameter.durationTime, colorStart.r, colorEnd.r, parameter.easing);
-			unsigned short g = ofxeasing::map_clamp(time, 0.0, parameter.durationTime, colorStart.g, colorEnd.g, parameter.easing);
-			unsigned short b = ofxeasing::map_clamp(time, 0.0, parameter.durationTime, colorStart.b, colorEnd.b, parameter.easing);
-			unsigned short a = ofxeasing::map_clamp(time, 0.0, parameter.durationTime, colorStart.a, colorEnd.a, parameter.easing);
-			color.set(r, g, b, a);
+			float t = ofxeasing::map_clamp(time, 0.0, parameter.durationTime, 0.0, 1.0, parameter.easing);
+			color = lerpColor(colorStart, colorEnd, t);
 		}
 	}
 
