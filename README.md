@@ -83,6 +83,15 @@ void ofApp::draw() {
 | `Scale` | `startScale()` | Scaling |
 | `Bounce` | `startBounce()` | Bounce |
 | `SineWaveNoise` | `startSineWaveNoise()` | Noise movement based on a sine wave |
+| `Oscillate` | `startOscillate()` | Back-and-forth movement of position, rotation or scale (pendulum, heartbeat) |
+| `Shake` | `startShake()` | Shaking that fades out |
+| `Spring` | `startSpring()` | Spring movement toward a target (physics) |
+| `Projectile` | `startProjectile()` | Parabolic movement with velocity and gravity |
+| `Spiral` | `startSpiral()` | Spiral movement |
+| `Path` | `startPath()` | Movement along a path of points |
+| `Orbit` | `startOrbit()` | Revolution around any point |
+| `Skew` | `startSkew()` | Skewing |
+| `Flip` | `startFlip()` | Flipping like a card |
 | `Parallel` | `add()` + the start method of each child | Runs several transform motions at the same time |
 
 ### Transform (3D) — `OFX_MOTION_3D::`

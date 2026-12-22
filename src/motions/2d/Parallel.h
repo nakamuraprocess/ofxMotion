@@ -10,6 +10,8 @@ namespace OFX_MOTION_2D {
 	//   position : initial position + sum of each child's offset from the initial position
 	//   scale    : initial scale * product of each child's scale ratio
 	//   rotation : initial angle + sum of each child's change in angle
+//   skew     : initial skew + sum of each child's change in skew
+//   flip     : initial flip * product of each child's flip ratio
 	//
 	// Usage:
 	//   auto parallel = std::make_unique<OFX_MOTION_2D::Parallel>();
@@ -48,6 +50,8 @@ namespace OFX_MOTION_2D {
 			posSetup = pos;
 			scaleSetup = scale;
 			degreesSetup = degrees;
+			skewSetup = skew;
+			flipSetup = flip;
 			for (auto& child : children) {
 				child->setup(now, pos, posInitial, scale, width, height, widthInitial, heightInitial, degrees);
 			}
@@ -62,6 +66,8 @@ namespace OFX_MOTION_2D {
 			glm::vec2 posSum = posSetup;
 			glm::vec2 scaleRatio(1.0, 1.0);
 			float degreesSum = degreesSetup;
+			glm::vec2 skewSum = skewSetup;
+			glm::vec2 flipRatio(1.0, 1.0);
 
 			for (auto& child : children) {
 				child->update(currentTime);
@@ -73,6 +79,8 @@ namespace OFX_MOTION_2D {
 				posSum += child->getPos() - posSetup;
 				scaleRatio *= ratio(child->getScale(), scaleSetup);
 				degreesSum += child->getDegrees() - degreesSetup;
+				skewSum += child->getSkew() - skewSetup;
+				flipRatio *= ratio(child->getFlip(), flipSetup);
 				if (child->isRotate()) {
 					bRotate = true;
 					anchorPosForRotation = child->getAnchorPosForRotation();
@@ -85,6 +93,8 @@ namespace OFX_MOTION_2D {
 				width = widthInitial * scale.x;
 				height = heightInitial * scale.y;
 				degrees = degreesSum;
+				skew = skewSum;
+				flip = flipSetup * flipRatio;
 			}
 
 			// RUNNING while any child is running, DONE when all started children have finished
@@ -106,5 +116,7 @@ namespace OFX_MOTION_2D {
 		glm::vec2 posSetup;
 		glm::vec2 scaleSetup;
 		float degreesSetup = 0.0f;
+		glm::vec2 skewSetup = glm::vec2(0, 0);
+		glm::vec2 flipSetup = glm::vec2(1, 1);
 	};
 }

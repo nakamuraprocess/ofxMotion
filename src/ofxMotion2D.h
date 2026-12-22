@@ -17,6 +17,15 @@
 #include "2d/Rotate.h"
 #include "2d/Scale.h"
 #include "2d/Parallel.h"
+#include "2d/Oscillate.h"
+#include "2d/Shake.h"
+#include "2d/Spring.h"
+#include "2d/Projectile.h"
+#include "2d/Spiral.h"
+#include "2d/Path.h"
+#include "2d/Orbit.h"
+#include "2d/Skew.h"
+#include "2d/Flip.h"
 
 static class ofxMotion2DBackground {
 public:

@@ -2,9 +2,17 @@
 #include "ofMain.h"
 #include "ofxEasing.h"
 #include "MotionBase.h"
+#include <vector>
 
 class MotionTransform2D : public MotionBase {
 public:
+	// What Oscillate moves back and forth
+	enum OscillateTarget {
+		OSCILLATE_POSITION,
+		OSCILLATE_ROTATION,
+		OSCILLATE_SCALE
+	};
+
 	// "now" is the current time of the app clock passed to update().
 	// It lets start*() be called right after setup() without calling update() first.
 	virtual void setup(float now, glm::vec2 pos, glm::vec2 posInitial, glm::vec2 scale, float width, float height, float widthInitial, float heightInitial, float degrees) {
@@ -64,6 +72,16 @@ public:
 
 	float getDegrees() const {
 		return degrees;
+	}
+
+	// Skew angles in degrees (x: horizontal, y: vertical)
+	glm::vec2 getSkew() const {
+		return skew;
+	}
+
+	// Flip factor: 1 is normal, -1 is flipped, 0 is edge-on
+	glm::vec2 getFlip() const {
+		return flip;
 	}
 
 	float getAnchorPosForRotation() const {
@@ -139,6 +157,36 @@ public:
 	virtual void startScale(glm::vec2 scaleEnd, float duration, float delay, ofxeasing::function easing) {}
 	virtual void startScale(glm::vec2 start, glm::vec2 target, float duration, float delay, ofxeasing::function easing) {}
 
+	// Oscillate
+	virtual void startOscillate(OscillateTarget target, glm::vec2 amplitude, float frequency, float duration, float delay, ofxeasing::function easing) {}
+	virtual void startOscillate(OscillateTarget target, glm::vec2 amplitudeStart, glm::vec2 amplitudeEnd, float frequency, float duration, float delay, ofxeasing::function easing) {}
+
+	// Shake
+	virtual void startShake(glm::vec2 amplitude, float frequency, float duration, float delay, ofxeasing::function easing) {}
+
+	// Spring
+	virtual void startSpring(glm::vec2 target, float stiffness, float damping, float delay) {}
+
+	// Projectile
+	virtual void startProjectile(glm::vec2 velocity, glm::vec2 gravity, bool bOrient, float duration, float delay) {}
+
+	// Spiral
+	virtual void startSpiral(float radian, float turns, glm::vec2 radiusStart, glm::vec2 radiusEnd, float duration, float delay, ofxeasing::function easing) {}
+	virtual void startSpiral(glm::vec2 center, float radian, float turns, glm::vec2 radiusStart, glm::vec2 radiusEnd, float duration, float delay, ofxeasing::function easing) {}
+
+	// Path
+	virtual void startPath(const std::vector<glm::vec2>& points, bool bSmooth, bool bOrient, float duration, float delay, ofxeasing::function easing) {}
+
+	// Orbit
+	virtual void startOrbit(glm::vec2 center, float sweepDegrees, bool bRotateWithOrbit, float duration, float delay, ofxeasing::function easing) {}
+
+	// Skew
+	virtual void startSkew(glm::vec2 distance, float duration, float delay, ofxeasing::function easing) {}
+	virtual void startSkew(glm::vec2 skewStart, glm::vec2 skewEnd, float duration, float delay, ofxeasing::function easing) {}
+
+	// Flip
+	virtual void startFlip(bool bHorizontal, float duration, float delay, ofxeasing::function easing) {}
+
 
 protected:
 	// translate parameter
@@ -162,4 +210,8 @@ protected:
 	float degreesStart;
 	float degreesEnd;
 	float anchorPosForRotation;
+
+	// skew / flip parameter
+	glm::vec2 skew = glm::vec2(0, 0);
+	glm::vec2 flip = glm::vec2(1, 1);
 };

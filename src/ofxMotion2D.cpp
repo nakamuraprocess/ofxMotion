@@ -81,6 +81,20 @@ void ofxMotion2D::draw() {
 		}
 		
 		ofPushMatrix();
+
+		// Skew and flip around the object's position (anchor point)
+		glm::vec2 skew = motionTransform->getSkew();
+		glm::vec2 flip = motionTransform->getFlip();
+		if (skew != glm::vec2(0, 0) || flip != glm::vec2(1, 1)) {
+			glm::mat4 shear(1.0f);
+			shear[1][0] = tan(glm::radians(skew.x));
+			shear[0][1] = tan(glm::radians(skew.y));
+			ofTranslate(motionTransform->getPos());
+			ofMultMatrix(shear);
+			ofScale(flip.x, flip.y);
+			ofTranslate(-motionTransform->getPos());
+		}
+
 		float x = motionTransform->getPos().x;
 		float y = motionTransform->getPos().y;
 		float drawRectangleX = getPoint(POINT_TOP_LEFT).x;
