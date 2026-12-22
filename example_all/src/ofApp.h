@@ -36,6 +36,28 @@ class ofApp : public ofBaseApp{
 		ofxMotion2D motionMoveRadial[10];
 		ofxMotion2D motionImage;
 		ofxMotion2D motionText[10];
+
+		// Samples of the newer motions (bottom row)
+		void setupNewMotions();
+		void startNewMotions();
+		void drawNewMotionLabels();
+
+		ofxMotion2D motionOscillate[2];
+		ofxMotion2D motionShake;
+		ofxMotion2D motionSpring;
+		ofxMotion2D motionProjectile;
+		ofxMotion2D motionSpiral[8];
+		ofxMotion2D motionPath;
+		ofxMotion2D motionOrbit[3];
+		ofxMotion2D motionSkew;
+		ofxMotion2D motionFlip;
+		ofxMotion2D motionParallel;
+		OFX_MOTION_2D::MoveLiner* parallelLiner = nullptr;
+		OFX_MOTION_2D::Rotate* parallelRotate = nullptr;
+		OFX_MOTION_2D::Scale* parallelScale = nullptr;
+
+		std::vector<ofxMotion2D*> newMotions;  // all motions in the bottom row
+		bool bToggle = false;                  // switches direction every cycle
 	
 		float now = 0.0f, delta = 0.0f, fps = 60.0f;
 		float timerLapTime = 0.0;

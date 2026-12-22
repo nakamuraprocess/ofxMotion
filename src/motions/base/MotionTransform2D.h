@@ -209,7 +209,7 @@ protected:
 	float degrees;
 	float degreesStart;
 	float degreesEnd;
-	float anchorPosForRotation;
+	float anchorPosForRotation = 0.0f;
 
 	// skew / flip parameter
 	glm::vec2 skew = glm::vec2(0, 0);
