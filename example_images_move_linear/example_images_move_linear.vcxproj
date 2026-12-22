@@ -39,7 +39,7 @@
   <PropertyGroup Label="Globals">
     <ProjectGuid>{7FD42DF7-442E-479A-BA76-D0022F99702A}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
-    <RootNamespace>example_images_move_liner</RootNamespace>
+    <RootNamespace>example_images_move_linear</RootNamespace>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64' or '$(Configuration)|$(Platform)'=='Debug|ARM64' or '$(Configuration)|$(Platform)'=='Debug|ARM64EC'" Label="Configuration">
@@ -82,7 +82,7 @@
       <PreprocessorDefinitions>%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <WarningLevel>Level3</WarningLevel>
-      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);src;..\..\ofxEasing\src;..\src;..\src\motions;..\src\motions\2d;..\src\motions\3d;..\src\motions\base;..\src\motions\color</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);..\..\ofxEasing\src;..\src;..\src\motions;..\src\motions\2d;..\src\motions\3d;..\src\motions\base;..\src\motions\color</AdditionalIncludeDirectories>
       <CompileAs>CompileAsCpp</CompileAs>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <ObjectFileName>$(IntDir)\Build\%(RelativeDir)\$(Configuration)\</ObjectFileName>
@@ -127,7 +127,7 @@
       <PreprocessorDefinitions>%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <WarningLevel>Level3</WarningLevel>
-      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);src;..\..\ofxEasing\src;..\src;..\src\motions;..\src\motions\2d;..\src\motions\3d;..\src\motions\base;..\src\motions\color</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);..\..\ofxEasing\src;..\src;..\src\motions;..\src\motions\2d;..\src\motions\3d;..\src\motions\base;..\src\motions\color</AdditionalIncludeDirectories>
       <CompileAs>CompileAsCpp</CompileAs>
       <ObjectFileName>$(IntDir)\Build\%(RelativeDir)\$(Configuration)\</ObjectFileName>
       <LanguageStandard>stdcpplatest</LanguageStandard>
@@ -232,43 +232,43 @@
     <ClCompile Include="..\src\ofxMotion3D.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\src\motions\2d\SineWaveNoise.h" />
     <ClInclude Include="src\ofApp.h" />
     <ClInclude Include="..\..\ofxEasing\src\ofxEasing.h" />
     <ClInclude Include="..\src\motions\2d\Bounce.h" />
     <ClInclude Include="..\src\motions\2d\DefaultTransform.h" />
+    <ClInclude Include="..\src\motions\2d\Flip.h" />
     <ClInclude Include="..\src\motions\2d\MoveCircle.h" />
     <ClInclude Include="..\src\motions\2d\MoveCurve.h" />
     <ClInclude Include="..\src\motions\2d\MoveLinear.h" />
-    <ClInclude Include="..\src\motions\2d\Parallel.h" />
-    <ClInclude Include="..\src\motions\2d\Oscillate.h" />
-    <ClInclude Include="..\src\motions\2d\Shake.h" />
-    <ClInclude Include="..\src\motions\2d\Spring.h" />
-    <ClInclude Include="..\src\motions\2d\Projectile.h" />
-    <ClInclude Include="..\src\motions\2d\Spiral.h" />
-    <ClInclude Include="..\src\motions\2d\Path.h" />
-    <ClInclude Include="..\src\motions\2d\Orbit.h" />
-    <ClInclude Include="..\src\motions\2d\Skew.h" />
-    <ClInclude Include="..\src\motions\2d\Flip.h" />
     <ClInclude Include="..\src\motions\2d\MoveRadial.h" />
+    <ClInclude Include="..\src\motions\2d\Orbit.h" />
+    <ClInclude Include="..\src\motions\2d\Oscillate.h" />
+    <ClInclude Include="..\src\motions\2d\Parallel.h" />
+    <ClInclude Include="..\src\motions\2d\Path.h" />
+    <ClInclude Include="..\src\motions\2d\Projectile.h" />
     <ClInclude Include="..\src\motions\2d\Rotate.h" />
     <ClInclude Include="..\src\motions\2d\Scale.h" />
+    <ClInclude Include="..\src\motions\2d\Shake.h" />
+    <ClInclude Include="..\src\motions\2d\SineWaveNoise.h" />
+    <ClInclude Include="..\src\motions\2d\Skew.h" />
+    <ClInclude Include="..\src\motions\2d\Spiral.h" />
+    <ClInclude Include="..\src\motions\2d\Spring.h" />
     <ClInclude Include="..\src\motions\3d\DefaultTransform.h" />
     <ClInclude Include="..\src\motions\3d\MoveLinear.h" />
     <ClInclude Include="..\src\motions\base\MotionBase.h" />
     <ClInclude Include="..\src\motions\base\MotionColor.h" />
     <ClInclude Include="..\src\motions\base\MotionTransform2D.h" />
     <ClInclude Include="..\src\motions\base\MotionTransform3D.h" />
+    <ClInclude Include="..\src\motions\color\Blink.h" />
+    <ClInclude Include="..\src\motions\color\Brightness.h" />
     <ClInclude Include="..\src\motions\color\ColorGradation.h" />
     <ClInclude Include="..\src\motions\color\DefaultColor.h" />
     <ClInclude Include="..\src\motions\color\FadeInFadeOut.h" />
-    <ClInclude Include="..\src\motions\color\Blink.h" />
     <ClInclude Include="..\src\motions\color\Flash.h" />
-    <ClInclude Include="..\src\motions\color\Pulse.h" />
+    <ClInclude Include="..\src\motions\color\Flicker.h" />
     <ClInclude Include="..\src\motions\color\HueCycle.h" />
     <ClInclude Include="..\src\motions\color\MultiGradation.h" />
-    <ClInclude Include="..\src\motions\color\Flicker.h" />
-    <ClInclude Include="..\src\motions\color\Brightness.h" />
+    <ClInclude Include="..\src\motions\color\Pulse.h" />
     <ClInclude Include="..\src\motions\color\Saturation.h" />
     <ClInclude Include="..\src\ofxMotion2D.h" />
     <ClInclude Include="..\src\ofxMotion3D.h" />

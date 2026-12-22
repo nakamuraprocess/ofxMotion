@@ -67,10 +67,10 @@ void ofApp::update() {
 	for (int i = 0; i < itemMaxSize; i++) {
 		for (int k = 0; k < itemMaxSize; k++) {
 			if (i == k) continue;
-			auto BR = glm::vec2(motions[i].getPoint(ofxMotion2D::POINT_BOTTOM_RIGHT).x, motions[i].getPoint(ofxMotion2D::POINT_BOTTOM_RIGHT).y);
-			auto TR = glm::vec2(motions[i].getPoint(ofxMotion2D::POINT_TOP_RIGHT).x, motions[i].getPoint(ofxMotion2D::POINT_TOP_RIGHT).y);
-			auto TL = glm::vec2(motions[i].getPoint(ofxMotion2D::POINT_TOP_LEFT).x, motions[i].getPoint(ofxMotion2D::POINT_TOP_LEFT).y);
-			auto BL = glm::vec2(motions[i].getPoint(ofxMotion2D::POINT_BOTTOM_LEFT).x, motions[i].getPoint(ofxMotion2D::POINT_BOTTOM_LEFT).y);
+			auto BR = motions[i].getPoint(ofxMotion2D::POINT_BOTTOM_RIGHT);
+			auto TR = motions[i].getPoint(ofxMotion2D::POINT_TOP_RIGHT);
+			auto TL = motions[i].getPoint(ofxMotion2D::POINT_TOP_LEFT);
+			auto BL = motions[i].getPoint(ofxMotion2D::POINT_BOTTOM_LEFT);
 
 			if (motions[k].insideRect(BR.x, BR.y)) {
 				startMove(i, -1, 0, -1, 0);
@@ -84,7 +84,7 @@ void ofApp::update() {
 				startMove(i, 0, 1, 0, 1);
 				startMove(k, -1, 0, -1, 0);
 				break;
-			} else if (motions[k].insideRect(BR.x, BR.y)) {
+			} else if (motions[k].insideRect(BL.x, BL.y)) {
 				startMove(i, 0, 1, -1, 0);
 				startMove(k, -1, 0, 0, 1);
 				break;
