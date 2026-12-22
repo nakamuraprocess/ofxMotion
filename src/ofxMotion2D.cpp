@@ -228,6 +228,10 @@ MotionColor* ofxMotion2D::getMotionColor() const {
 	return motionColor.get();
 }
 
+const std::string& ofxMotion2D::getMotionName() const {
+	return strMotionName;
+}
+
 const std::string& ofxMotion2D::getText() const {
 	return strText;
 }
@@ -293,6 +297,10 @@ void ofxMotion2D::setTint(bool b) {
 
 bool ofxMotion2D::isTint() const {
 	return bTint;
+}
+
+void ofxMotion2D::setMotionName(const std::string name) {
+	strMotionName = name;
 }
 
 void ofxMotion2D::updateInterpolatedPoints() {

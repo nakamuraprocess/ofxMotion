@@ -84,6 +84,7 @@ public:
 	MotionBase::MotionState getStateMotionColor() const;
 	MotionTransform3D* getMotionTransform() const;
 	MotionColor* getMotionColor() const;
+	const std::string & getMotionName() const;
 
 	void setStateMotionTransform(MotionBase::MotionState state);
 	void setPos(glm::vec3 pos);
@@ -92,8 +93,10 @@ public:
 	// false draws the shape as a wireframe
 	void setFill(bool b);
 	void setResolution(int resolution);
+	void setMotionName(const std::string name);
 
 private:
+	std::string strMotionName = "";
 	std::unique_ptr<MotionTransform3D> motionTransform;
 	std::unique_ptr<MotionColor> motionColor;
 	DrawMode drawMode = NONE;

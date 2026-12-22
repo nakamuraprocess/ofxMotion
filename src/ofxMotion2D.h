@@ -120,6 +120,7 @@ public:
 	MotionBase::MotionState getStateMotionColor() const;
 	MotionTransform2D* getMotionTransform() const;
 	MotionColor* getMotionColor() const;
+	const std::string& getMotionName() const;
 	const std::string& getText() const;
 	const std::vector<glm::vec2>& getPointsInterpolated() const;
 
@@ -137,10 +138,12 @@ public:
 	// false (default): only the alpha of the color motion is used.
 	void setTint(bool b);
 	bool isTint() const;
+	void setMotionName(const std::string name);
 	void setText(const std::string& text);
 	void setPointsInterpolatedSize(int size);
 
 private:
+	std::string strMotionName = "";
 	std::unique_ptr<MotionTransform2D> motionTransform;
 	std::unique_ptr<MotionColor> motionColor;
 	bool bStateDisplay = false;

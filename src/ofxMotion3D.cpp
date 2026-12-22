@@ -168,6 +168,10 @@ MotionColor* ofxMotion3D::getMotionColor() const {
 	return motionColor.get();
 }
 
+const std::string& ofxMotion3D::getMotionName() const {
+	return strMotionName;
+}
+
 void ofxMotion3D::setStateMotionTransform(MotionBase::MotionState state) {
 	motionTransform->setState(state);
 }
@@ -190,4 +194,8 @@ void ofxMotion3D::setFill(bool b) {
 
 void ofxMotion3D::setResolution(int resolution) {
 	this->resolution = std::max(3, resolution);
+}
+
+void ofxMotion3D::setMotionName(const std::string name) {
+	strMotionName = name;
 }
